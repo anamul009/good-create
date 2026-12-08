@@ -59,7 +59,7 @@ const shares = [
       <div class="article-main">
         {m && (
           <figure class="article-figure reveal">
-            <div class="media"><Picture src={m.src} alt={m.caption[lang]} formats={['avif', 'webp']} widths={[640, 1000, 1400]} sizes="(min-width: 1040px) 760px, 100vw" /></div>
+            <div class:list={['media', m.src === img.awardCeremony && 'media--top']}><Picture src={m.src} alt={m.caption[lang]} formats={['avif', 'webp']} widths={[640, 1000, 1400]} sizes="(min-width: 1040px) 760px, 100vw" /></div>
             <figcaption>{m.caption[lang]}</figcaption>
           </figure>
         )}

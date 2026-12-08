@@ -19,6 +19,9 @@ const T = {
     ] as [string, string | string[]][],
     contactTitle: '6. Contact',
     contact: ['Good Create Co., Ltd.', '346-3 Okadashimo, Ayauta-cho, Marugame, Kagawa 761-2402, Japan', 'Tel 0877-57-1111'],
+    // TODO(client): confirm the policy's official enactment date before launch
+    updated: 'Last updated: December 8, 2026',
+    signer: ['Good Create Co., Ltd.', 'Masahiro Yamamoto, Representative Director & President'],
   },
   ja: {
     title: 'プライバシーポリシー',
@@ -33,6 +36,8 @@ const T = {
     ] as [string, string | string[]][],
     contactTitle: '6. お問い合わせ窓口',
     contact: ['株式会社グッドクリエイト', '〒761-2402 香川県丸亀市綾歌町岡田下346-3', 'TEL 0877-57-1111'],
+    updated: '最終更新日：2026年12月8日',
+    signer: ['株式会社グッドクリエイト', '代表取締役社長　山本 真大'],
   },
 }[lang];
 ---
@@ -49,6 +54,7 @@ const T = {
         ))}
         <h2>{T.contactTitle}</h2>
         <p>{T.contact.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+        <p class="prose-sign">{T.updated}<br />{T.signer[0]}<br />{T.signer[1]}</p>
       </div>
     </div>
   </section>

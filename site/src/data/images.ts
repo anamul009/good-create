@@ -36,9 +36,9 @@ export const img = {
 export const logos = { gc: logoGc, gcWhite: logoGcWhite, pop: logoPop, st: logoSt, waravi: logoWaravi, stIcon: iconSt, waraviIcon: iconWaravi };
 
 // Per-solution imagery
-export const solutionMedia: Record<string, { hero: ImageMetadata; feature: ImageMetadata; logo?: ImageMetadata; gallery?: { src: ImageMetadata; alt: string }[]; alt: string }> = {
+export const solutionMedia: Record<string, { hero: ImageMetadata; feature: ImageMetadata; art?: 'device' | 'sns'; logo?: ImageMetadata; gallery?: { src: ImageMetadata; alt: string }[]; alt: string }> = {
   securitytalk: { hero: couplePhones, feature: shieldPhone, logo: iconSt, alt: 'Hands holding a smartphone beside a digital security shield' },
-  'secure-device': { hero: shieldPhone, feature: phoneRender, alt: 'Dedicated secure smartphone terminal' },
+  'secure-device': { hero: shieldPhone, feature: phoneRender, art: 'device', alt: 'Dedicated secure smartphone terminal' },
   waravi: {
     hero: waraviTv, feature: waraviWave, logo: iconWaravi,
     alt: 'An elderly man waving to a caregiver on a TV video call',
@@ -49,7 +49,7 @@ export const solutionMedia: Record<string, { hero: ImageMetadata; feature: Image
       { src: waraviYoung, alt: 'A young man greeting his grandfather on the TV' },
     ],
   },
-  'halal-sns': { hero: halalCeremony, feature: halalCeremony, alt: 'Halal certification ceremony for SecurityTalk', gallery: [{ src: halalCertificate, alt: 'Halal certification document for SecurityTalk' }] },
+  'halal-sns': { hero: halalCeremony, feature: halalCeremony, art: 'sns', alt: 'Illustration of the official Halal SNS app with a certified seal and @POP privacy', gallery: [{ src: halalCertificate, alt: 'Halal certification document for SecurityTalk' }] },
   tsugite: { hero: wallet, feature: wallet, alt: 'A wallet holding cards' },
 };
 

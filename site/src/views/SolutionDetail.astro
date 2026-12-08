@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import LocalNav from '../components/LocalNav.astro';
-import DeviceArt from '../components/DeviceArt.astro';
+import SolutionArt from '../components/SolutionArt.astro';
 import { getContent } from '../data/site';
 import { solutionMedia } from '../data/images';
 import { getLang, localize } from '../i18n';
@@ -19,7 +19,16 @@ const s = solutions[idx];
 const next = solutions[(idx + 1) % solutions.length];
 const m = solutionMedia[s.slug];
 const nm = solutionMedia[next.slug];
-const icons = ['shield', 'lock', 'key', 'nodes', 'eye-off', 'device'];
+// One icon per highlight, in the order the highlights are listed (same order in ja/en content)
+const iconSets: Record<string, string[]> = {
+  securitytalk: ['server', 'users', 'key', 'nodes', 'lock', 'eye-off'],
+  'secure-device': ['hash', 'eye-off', 'cam', 'power', 'layers', 'shield'],
+  waravi: ['tv', 'bell', 'pin', 'users', 'server', 'device'],
+  'halal-sns': ['check', 'lock', 'globe'],
+  tsugite: ['tag', 'check', 'shield', 'nodes'],
+};
+const icons = iconSets[s.slug] ?? ['shield', 'lock', 'key', 'nodes', 'eye-off', 'device'];
+const compactDetails = !s.useCases && !s.note && (s.facts?.length ?? 0) <= 4;
 const stepsClass = s.steps?.length === 5 ? 'steps steps--5' : s.steps?.length === 4 ? 'steps steps--4' : 'steps';
 const isRoadmap = s.steps?.length === 5;
 const isWaravi = s.slug === 'waravi';
@@ -83,12 +92,13 @@ const secs = [
 const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padStart(2, '0');
 ---
 <Base title={s.name} description={s.summary}>
-  <PageHero image={m.hero} crumbs={[{ label: T.crumb, href: '/solutions/' }, { label: s.name }]} eyebrow={s.category} title={s.tagline} lead={s.summary}>
+  <PageHero image={m.art ? undefined : m.hero} crumbs={[{ label: T.crumb, href: '/solutions/' }, { label: s.name }]} eyebrow={s.category} title={s.tagline} lead={s.summary}>
     <div class="page-hero-meta reveal">
-      <span class="chip"><span class="dot"></span>{s.name}</span>
+      <span class="chip">{m.logo ? <Image class="chip-logo" src={m.logo} alt="" width={36} /> : <span class="dot"></span>}{s.name}</span>
       {s.status && <span class="chip">{s.status}</span>}
       {s.external && <a class="chip" href={s.external.href} target="_blank" rel="noopener noreferrer">{s.external.label} ↗</a>}
     </div>
+    {m.art && <SolutionArt slot="art" kind={m.art} />}
   </PageHero>
   <LocalNav items={secs} title={s.name} />
 
@@ -96,14 +106,13 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
     <div class="wrap">
       <div class="split split--center">
         <div class="reveal">
-          {s.slug === 'secure-device'
-            ? <div class="media media--device" role="img" aria-label={m.alt}><DeviceArt /></div>
+          {m.art
+            ? <div class:list={['media', 'media--art', `media--${m.art}`]} role="img" aria-label={m.alt}><SolutionArt kind={m.art} /></div>
             : <div class="media">
                 <Picture src={m.feature} alt={m.alt} formats={['avif', 'webp']} widths={[480, 900, 1200]} sizes="(min-width: 960px) 42vw, 100vw" />
               </div>}
         </div>
         <div>
-          {m.logo && <Image class="sol-logo reveal" src={m.logo} alt={T.logo} width={96} />}
           <span class="eyebrow reveal"><b>{num('overview')}</b>{T.overview}</span>
           <h2 class="h2 reveal">{T.different}</h2>
           <ul class="ticks reveal">
@@ -166,7 +175,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
   {(s.facts || s.useCases || s.note) && (
     <section id="details" class:list={['section', m.gallery ? 'section--soft' : '']}>
       <div class="wrap">
-        <div class="split">
+        <div class:list={['split', compactDetails && 'details--compact']}>
           <div>
             <span class="eyebrow reveal"><b>{num('details')}</b>{T.glance}</span>
             <h2 class="h2 reveal">{T.details}</h2>
@@ -184,7 +193,9 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
   <section class="section next-wrap">
     <div class="wrap">
       <article class="next reveal">
-        <div class="media"><Picture src={nm.feature} alt="" formats={['avif', 'webp']} widths={[480, 900]} sizes="(min-width: 860px) 50vw, 100vw" /></div>
+        {nm.art
+          ? <div class:list={['media', 'media--art', `media--${nm.art}`]}><SolutionArt kind={nm.art} /></div>
+          : <div class="media"><Picture src={nm.feature} alt="" formats={['avif', 'webp']} widths={[480, 900]} sizes="(min-width: 860px) 50vw, 100vw" /></div>}
         <div class="next-body on-dark">
           <span class="eyebrow">{T.next}</span>
           <h2 class="h2"><a class="stretch" href={L(`/solutions/${next.slug}/`)}>{next.name}</a></h2>

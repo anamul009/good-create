@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import PopMesh from '../components/PopMesh.astro';
-import DeviceArt from '../components/DeviceArt.astro';
+import SolutionArt from '../components/SolutionArt.astro';
 import GlobalMap from '../components/GlobalMap.astro';
 import heroPoster from '../assets/img/hero-poster.jpg';
 import { getContent, formatDate } from '../data/site';
@@ -190,13 +190,13 @@ const short: Record<string, { en: string; ja: string }> = {
   'secure-device': { en: 'Secure Device', ja: 'セキュア端末' },
   'halal-sns': { en: 'Halal SNS', ja: 'ハラールSNS' },
 };
-type EcoItem = { key: string; name: string; label: string; cat: string; tagline: string; summary: string; points: string[]; href: string; icon: string; status?: string; image?: ImageMetadata; art?: boolean; extra?: { label: string; href: string } };
+type EcoItem = { key: string; name: string; label: string; cat: string; tagline: string; summary: string; points: string[]; href: string; icon: string; status?: string; image?: ImageMetadata; art?: 'device' | 'sns'; extra?: { label: string; href: string } };
 const fromSolution = (slug: string, icon: string): EcoItem => {
   const s = bySlug(slug);
   return {
     key: slug, name: s.name, label: short[slug]?.[lang] ?? s.name, cat: s.category, tagline: s.tagline, summary: s.summary,
     points: s.highlights.slice(0, 3).map((h) => h.title), href: `/solutions/${slug}/`, icon, status: s.status,
-    image: slug === 'secure-device' ? undefined : solutionMedia[slug].feature, art: slug === 'secure-device',
+    image: solutionMedia[slug].art ? undefined : solutionMedia[slug].feature, art: solutionMedia[slug].art,
   };
 };
 // Display order
@@ -311,7 +311,7 @@ const eco: EcoItem[] = [
         {eco.slice(0, 4).map((p, i) => (
           <article class:list={['ed-row', i % 2 === 1 && 'ed-row--flip', `ed--${p.key}`]}>
             <a class="ed-media reveal" href={L(p.href)} tabindex="-1" aria-hidden="true">
-              {p.art ? <DeviceArt /> : p.image && <Picture src={p.image} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
+              {p.art ? <SolutionArt kind={p.art} /> : p.image && <Picture src={p.image} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
               {p.status && <span class="ed-badge">{p.status}</span>}
             </a>
             <div class="ed-body reveal">
@@ -391,7 +391,7 @@ const eco: EcoItem[] = [
     <div class="wrap">
       <div class="recog-grid">
         <div class="reveal">
-          <div class="media">
+          <div class="media media--top">
             <Picture src={img.awardCeremony} alt={T.recImgAlt} formats={['avif', 'webp']} widths={[480, 800, 1000]} sizes="(min-width: 960px) 50vw, 100vw" />
           </div>
           <p class="media-caption">{T.recCaption}</p>
@@ -447,5 +447,5 @@ const eco: EcoItem[] = [
     </div>
   </section>
 
-  <Cta />
+  <Cta image={img.womanPhoneStreet} />
 </Base>

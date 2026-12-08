@@ -1,0 +1,30 @@
+---
+// Abstract partnership graphic (capital & business alliance news): two linked circles
+// on brand navy. Pure SVG, no text, CSP-safe.
+---
+<svg class="alliance-art" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="al-bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#1d3d76" />
+      <stop offset="1" stop-color="#060d1c" />
+    </radialGradient>
+    <linearGradient id="al-m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3d9a" />
+      <stop offset="1" stop-color="#b80068" />
+    </linearGradient>
+    <pattern id="al-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".07" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#al-bg)" />
+  <rect width="800" height="500" fill="url(#al-dots)" />
+  <circle cx="400" cy="250" r="205" fill="none" stroke="#ffffff" stroke-opacity=".06" />
+  <circle cx="400" cy="250" r="160" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-dasharray="2 8" />
+  <circle cx="335" cy="250" r="110" fill="none" stroke="#b9cbff" stroke-opacity=".85" stroke-width="3" />
+  <circle cx="465" cy="250" r="110" fill="none" stroke="url(#al-m)" stroke-width="3" />
+  <path d="M400 158 A110 110 0 0 1 400 342 A110 110 0 0 1 400 158 Z" fill="#ff3d9a" fill-opacity=".14" />
+  <circle cx="335" cy="250" r="7" fill="#b9cbff" />
+  <circle cx="465" cy="250" r="7" fill="#ff3d9a" />
+  <line x1="335" y1="250" x2="465" y2="250" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 6" />
+  <circle cx="400" cy="250" r="5" fill="#ffffff" />
+</svg>

@@ -7,6 +7,7 @@ import Cta from '../components/Cta.astro';
 import HeroArt from '../components/HeroArt.astro';
 import LocalNav from '../components/LocalNav.astro';
 import PopStory from '../components/PopStory.astro';
+import SolutionArt from '../components/SolutionArt.astro';
 import { getContent } from '../data/site';
 import { img, solutionMedia } from '../data/images';
 import { getLang, localize } from '../i18n';
@@ -208,7 +209,9 @@ const secs = ids.map((id, i) => ({ id, label: T.secs[i] }));
       <div class="grid grid--4">
         {solutions.slice(0, 4).map((s) => (
           <article class="icard reveal">
-            <div class="media"><Picture src={solutionMedia[s.slug].feature} alt="" formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 1040px) 25vw, 50vw" /></div>
+            {solutionMedia[s.slug].art
+              ? <div class:list={['media', 'media--art', `media--${solutionMedia[s.slug].art}`]}><SolutionArt kind={solutionMedia[s.slug].art!} /></div>
+              : <div class="media"><Picture src={solutionMedia[s.slug].feature} alt="" formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 1040px) 25vw, 50vw" /></div>}
             <div class="icard-body">
               <span class="icard-meta"><span class="tag">{s.category}</span></span>
               <h3><a class="stretch" href={L(`/solutions/${s.slug}/`)}>{s.name}</a></h3>

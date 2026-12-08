@@ -1,0 +1,8 @@
+---
+// Illustration for solutions that have no product photo (see solutionMedia[slug].art).
+import DeviceArt from './DeviceArt.astro';
+import SnsArt from './SnsArt.astro';
+interface Props { kind: 'device' | 'sns' }
+const { kind } = Astro.props;
+---
+{kind === 'sns' ? <SnsArt /> : <DeviceArt />}

@@ -1271,3 +1271,45 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 :lang(ja) .about2-figs dd.fig-note { letter-spacing: .02em; }
 /* English pages: only a few Japanese glyphs (e.g. 日本語 switch) → use the small @fontsource pieces, not the full-site JP subset */
 html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+/* ── Full-site polish (2026-12-08) ── */
+/* Illustrated media (Secure Device, Halal SNS) */
+.media--art { background: radial-gradient(circle at 70% 45%, #22447f, #060d1c 65%); }
+.media--sns, .ed--halal-sns .ed-media { background: radial-gradient(circle at 72% 45%, #17465a, #060d1c 64%); }
+.media--art .device-art { transform: translateX(-12%); }
+.icard .media--art .device-art, .next .media--art .device-art { transform: none; }
+.next .media--art { display: flex; }
+/* Page hero with an illustration instead of a photo */
+.page-hero-art:has(> .device-art) { aspect-ratio: 16 / 10; width: min(50vw, 640px); }
+@media (max-width: 959px) { .page-hero-art:has(> .device-art) { right: -30%; width: 110vw; opacity: .3; } }
+/* Product logo inside the hero chip (replaces the floating logo above the overview heading) */
+.chip-logo { width: 18px; height: 18px; object-fit: contain; border-radius: 5px; }
+/* Award photo: keep the banner + people, crop from the bottom */
+.media--top img { object-position: center top; }
+/* Brand-art CTA (all pages except home) */
+.cta--art { background: radial-gradient(70% 120% at 85% 50%, #1d3d76 0%, rgba(29,61,118,0) 65%), linear-gradient(160deg, #0d1f42, #060d1c 70%); }
+.cta--art::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(60% 90% at 80% 50%, #000, transparent); mask-image: radial-gradient(60% 90% at 80% 50%, #000, transparent); }
+.cta-art { position: absolute; top: 50%; right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); width: min(40vw, 440px); aspect-ratio: 1; transform: translateY(-50%); opacity: .3; }
+@media (min-width: 960px) { .cta-art { opacity: .9; } }
+@media (max-width: 959px) { .cta-art { right: -25%; width: 85vw; } }
+.cta--art .cta-shade { background: linear-gradient(90deg, rgba(6,13,28,.7) 0%, rgba(6,13,28,.2) 55%, rgba(6,13,28,0) 100%); }
+/* News thumbnails drawn as SVG */
+.alliance-art { display: block; width: 100%; height: 100%; }
+/* Compact "At a glance" when there are only a few facts */
+@media (min-width: 960px) { .details--compact { grid-template-columns: 1fr; gap: 1.5rem; } }
+.details--compact .facts { display: grid; grid-template-columns: 1fr; border-top: 0; }
+@media (min-width: 640px) { .details--compact .facts { grid-template-columns: repeat(3, 1fr); gap: 0 2rem; } .details--compact .facts > div { grid-template-columns: 1fr; border-top: 1px solid var(--line); } }
+/* @CREATOR stats: keep values like 3時間9分 on one line */
+.stat strong { white-space: nowrap; }
+@media (max-width: 480px) { .stat strong { font-size: clamp(1.5rem, 7.5vw, 2rem); } }
+/* Contact on phones: form first, phone numbers after */
+@media (max-width: 959px) { .split > .form-card { order: -1; } }
+/* Hero: a little more shade right behind the text block only (no text-shadow) */
+.hero-shade {
+  background:
+    radial-gradient(60% 75% at 20% 60%, rgba(6,13,28,.62) 0%, rgba(6,13,28,.28) 55%, rgba(6,13,28,0) 100%),
+    linear-gradient(180deg, rgba(6,13,28,.26) 0%, rgba(6,13,28,0) 24%, rgba(6,13,28,0) 64%, rgba(6,13,28,.4) 100%),
+    linear-gradient(90deg, rgba(6,13,28,.38) 0%, rgba(6,13,28,.1) 42%, rgba(6,13,28,0) 62%);
+}
+/* Privacy: date + signer */
+.prose-sign { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: right; color: var(--text-2); font-size: .92rem; }

@@ -1,15 +1,18 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { img } from '../data/images';
+import HeroArt from './HeroArt.astro';
 import { getLang, t, localize } from '../i18n';
 const lang = getLang(Astro.url);
 const T = t(lang);
 interface Props { title?: string; text?: string; image?: ImageMetadata }
-const { title = T.ctaTitle, text = T.ctaText, image = img.womanPhoneStreet } = Astro.props;
+// With an image: photo background (home). Without: brand artwork, so the same photo does not repeat on every page.
+const { title = T.ctaTitle, text = T.ctaText, image } = Astro.props;
 ---
-<section class="cta on-dark" aria-labelledby="cta-title">
-  <Picture class="cover" src={image} alt="" formats={['avif', 'webp']} widths={[640, 1024, 1600]} sizes="100vw" />
+<section class:list={['cta', 'on-dark', !image && 'cta--art']} aria-labelledby="cta-title">
+  {image
+    ? <Picture class="cover" src={image} alt="" formats={['avif', 'webp']} widths={[640, 1024, 1600]} sizes="100vw" />
+    : <div class="cta-art"><HeroArt variant="tech" /></div>}
   <div class="cta-shade"></div>
   <div class="wrap cta-inner">
     <div>
