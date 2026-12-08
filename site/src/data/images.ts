@@ -1,21 +1,23 @@
 // Central image registry. Sources: Good Create PDFs and gc-c.co.jp hero video stills.
+// Unsplash (free licence): tokyo-dusk IocJwyqRv3M, shibuya-aerial ungmPptlHd8, phone-dark 1rJdewJPCWE, hands-phone-dark BjhUu6BpUZA.
 import awardCeremony from '../assets/img/award-ceremony.jpg';
 import couplePhones from '../assets/img/couple-phones.jpg';
-import crowdCity from '../assets/img/crowd-city.jpg';
+import crowdCity from '../assets/img/shibuya-aerial.jpg';
 import deviceBlack from '../assets/img/device-black.jpg';
 import halalCeremony from '../assets/img/halal-ceremony.jpg';
 import halalCertificate from '../assets/img/halal-certificate.jpg';
 import handPhoneCity from '../assets/img/hand-phone-city.jpg';
 import phoneRender from '../assets/img/phone-render.jpg';
 import shieldPhone from '../assets/img/shield-phone-wide.jpg';
-import skyline from '../assets/img/skyline.jpg';
+import skyline from '../assets/img/tokyo-dusk.jpg';
+import handsPhoneDark from '../assets/img/hands-phone-dark.jpg';
 import wallet from '../assets/img/wallet.jpg';
 import waraviConsult from '../assets/img/waravi-consult.jpg';
 import waraviFamily from '../assets/img/waravi-family.jpg';
 import waraviTv from '../assets/img/waravi-tv.jpg';
 import waraviWave from '../assets/img/waravi-wave.jpg';
 import waraviYoung from '../assets/img/waravi-young.jpg';
-import womanPhoneData from '../assets/img/woman-phone-data.jpg';
+import womanPhoneData from '../assets/img/phone-dark.jpg';
 import womanPhoneIcons from '../assets/img/woman-phone-icons.jpg';
 import womanPhoneStreet from '../assets/img/woman-phone-street.jpg';
 
@@ -37,7 +39,7 @@ export const logos = { gc: logoGc, gcWhite: logoGcWhite, pop: logoPop, st: logoS
 
 // Per-solution imagery
 export const solutionMedia: Record<string, { hero: ImageMetadata; feature: ImageMetadata; art?: 'device' | 'sns'; logo?: ImageMetadata; gallery?: { src: ImageMetadata; alt: string }[]; alt: string }> = {
-  securitytalk: { hero: couplePhones, feature: shieldPhone, logo: iconSt, alt: 'Hands holding a smartphone beside a digital security shield' },
+  securitytalk: { hero: couplePhones, feature: handsPhoneDark, logo: iconSt, alt: 'Hands typing a private message on a smartphone' },
   'secure-device': { hero: shieldPhone, feature: phoneRender, art: 'device', alt: 'Dedicated secure smartphone terminal' },
   waravi: {
     hero: waraviTv, feature: waraviWave, logo: iconWaravi,

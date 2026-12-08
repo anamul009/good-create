@@ -158,6 +158,23 @@
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* ── Image reveal: photos open from a soft inset mask as they scroll in ── */
+  var medias = document.querySelectorAll('.media');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var mio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-open'); mio.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    medias.forEach(function (m) {
+      if (m.closest('.hero, .page-hero') || !m.querySelector('img')) return;
+      var r = m.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9) return; // already on screen: leave as is
+      m.classList.add('img-rv');
+      mio.observe(m);
+    });
+  }
+
   /* ── Scroll story (@POP): the step crossing the trigger line drives the sticky stage
      (mid-screen on desktop; below the sticky stage on phones) ── */
   document.querySelectorAll('[data-story]').forEach(function (story) {

@@ -1325,3 +1325,18 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .ed-rows:not(.ed-rows--page) + .ed-pair { padding-top: clamp(1.75rem, 1.4rem + 1.6vw, 3rem); }
 /* Message: thin magenta quotation mark as an accent */
 .msg-quote::before { content: '\201C'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(5rem, 4rem + 4vw, 7.5rem); font-weight: 300; line-height: .95; height: .5em; color: var(--magenta); margin-bottom: .4rem; }
+
+/* ── Image motion: inset-mask reveal + slow hero settle ── */
+.img-rv:not(.is-open) { clip-path: inset(9% 9% 9% 9%); opacity: 0; }
+.img-rv:not(.is-open) img { transform: scale(1.14); }
+.img-rv.is-open { animation: img-open 1.15s var(--ease) both; }
+.img-rv.is-open img { animation: img-settle 1.7s var(--ease) both; }
+@keyframes img-open { from { clip-path: inset(9% 9% 9% 9%); opacity: 0; } 30% { opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes img-settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+.page-hero .cover { animation: hero-settle 9s cubic-bezier(.2,.6,.2,1) both; }
+@keyframes hero-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+.split .media img, .feature-media .media img, .gallery .media img { transition: transform 1.2s var(--ease); }
+.split .media:hover img, .feature-media .media:hover img, .gallery .media:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .img-rv, .img-rv img, .page-hero .cover { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
+}
