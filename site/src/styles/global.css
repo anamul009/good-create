@@ -1313,3 +1313,15 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 }
 /* Privacy: date + signer */
 .prose-sign { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: right; color: var(--text-2); font-size: .92rem; }
+
+/* ── Homepage polish (2026-12-08) ── */
+/* About: paragraph starts level with the heading (was bottom-aligned, so the text rose far above it) */
+@media (min-width: 1000px) {
+  .about2-head { align-items: start; }
+  .about2-body { padding-top: 2.8rem; }
+}
+/* Business on the home page: less air between product rows so the section reads as one block */
+.ed-rows:not(.ed-rows--page) .ed-row { padding-block: clamp(1.75rem, 1.4rem + 1.6vw, 3rem); }
+.ed-rows:not(.ed-rows--page) + .ed-pair { padding-top: clamp(1.75rem, 1.4rem + 1.6vw, 3rem); }
+/* Message: thin magenta quotation mark as an accent */
+.msg-quote::before { content: '\201C'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(5rem, 4rem + 4vw, 7.5rem); font-weight: 300; line-height: .95; height: .5em; color: var(--magenta); margin-bottom: .4rem; }
