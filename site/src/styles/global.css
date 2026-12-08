@@ -1,5 +1,7 @@
 @import '@fontsource-variable/manrope';
 @import '@fontsource-variable/noto-sans-jp';
+/* Site-only Noto Sans JP subset (scripts/subset-jp.py); the @fontsource faces above stay as fallback for new characters */
+@font-face { font-family: 'GC Noto JP'; src: url('../assets/fonts/gc-noto-jp.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
 
 /* ═════════════════════════ Tokens ═════════════════════════ */
 :root {
@@ -25,7 +27,7 @@
   --on-dark-3: rgba(255, 255, 255, 0.5);
   --line-dark: rgba(255, 255, 255, 0.14);
 
-  --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Manrope Variable', 'GC Noto JP', 'Noto Sans JP Variable', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --fs-hero: clamp(2.5rem, 1.4rem + 4.2vw, 5rem);
   --fs-h1: clamp(2.05rem, 1.4rem + 2.6vw, 3.6rem);
@@ -1267,3 +1269,5 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 .section--soft .eyebrow, .contact-side .eyebrow, .ed-cat, .ps-num { color: var(--magenta-ink); }
 .about2-figs dd.fig-note { order: 3; margin: 0; font-size: .84rem; font-weight: 450; letter-spacing: normal; line-height: 1.5; color: var(--text-2); white-space: normal; text-wrap: balance; }
 :lang(ja) .about2-figs dd.fig-note { letter-spacing: .02em; }
+/* English pages: only a few Japanese glyphs (e.g. 日本語 switch) → use the small @fontsource pieces, not the full-site JP subset */
+html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif; }

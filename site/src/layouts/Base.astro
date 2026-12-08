@@ -8,6 +8,7 @@ import { company } from '../data/content/en';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import jpFont from '../assets/fonts/gc-noto-jp.woff2?url';
 
 interface Props { title?: string; description?: string; overlay?: boolean; }
 const lang = getLang(Astro.url);
@@ -87,6 +88,7 @@ const csp = [
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     {isHome && <script type="application/ld+json" is:inline set:html={JSON.stringify(orgLd)} />}
+    {lang === 'ja' && <link rel="preload" href={jpFont} as="font" type="font/woff2" crossorigin />}
     <script is:inline src={introJs}></script>
     <script is:inline src={siteJs} defer></script>
   </head>
