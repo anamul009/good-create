@@ -61,7 +61,7 @@ const T = {
               <p class="ed-tag">{s.tagline}</p>
               <p class="ed-sum">{s.summary}</p>
               <ul class="ed-points">{s.highlights.slice(0, 3).map((h) => <li><Icon name="check" />{h.title}</li>)}</ul>
-              <a class="link ed-link" href={L(`/solutions/${s.slug}/`)}>{T.more} <Icon name="arrow" /></a>
+              <a class="link ed-link" href={L(`/solutions/${s.slug}/`)}>{T.more}<span class="sr-only">: {s.name}</span> <Icon name="arrow" /></a>
             </div>
           </article>
         ))}
@@ -82,7 +82,7 @@ const T = {
             <span class="ico"><Icon name={['layers', 'globe', 'bolt'][i]} /></span>
             <h3>{d.name}</h3>
             <p>{d.body}</p>
-            {d.href && <a class="link card-link" href={localize(lang, d.href)}>{T.brochure} <Icon name="arrow" /></a>}
+            {d.href && <a class="link card-link" href={localize(lang, d.href)}>{T.brochure}<span class="sr-only">: {d.name}</span> <Icon name="arrow" /></a>}
           </div>
         ))}
       </div>

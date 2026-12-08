@@ -17,7 +17,8 @@
   --bg-soft: #f3f6fb;
   --text: #0a1730;
   --text-2: #4a5772;
-  --text-3: #8591a8;
+  --text-3: #647089;
+  --magenta-ink: #d6007a; /* magenta for small text on light/soft backgrounds (4.5:1) */
   --line: #e1e7f0;
   --on-dark: #ffffff;
   --on-dark-2: rgba(255, 255, 255, 0.72);
@@ -1261,3 +1262,8 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 .about2-figs dt { white-space: nowrap; }
 .about2-figs .nb { display: inline-block; }
 @media (max-width: 480px) { .about2-figs dt { gap: .45rem; letter-spacing: .1em; } .about2-figs dt::before { width: .75rem; } }
+
+/* ── Accessibility pass (2026-12-08, Lighthouse) ── */
+.section--soft .eyebrow, .contact-side .eyebrow, .ed-cat, .ps-num { color: var(--magenta-ink); }
+.about2-figs dd.fig-note { order: 3; margin: 0; font-size: .84rem; font-weight: 450; letter-spacing: normal; line-height: 1.5; color: var(--text-2); white-space: normal; text-wrap: balance; }
+:lang(ja) .about2-figs dd.fig-note { letter-spacing: .02em; }

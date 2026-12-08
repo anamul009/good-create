@@ -217,6 +217,7 @@ const eco: EcoItem[] = [
   <section class="hero on-dark" aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true">
       <video data-hero-video autoplay muted loop playsinline preload="metadata" poster={poster.src}>
+        <source src="/media/hero-sm.mp4" type="video/mp4" media="(max-width: 767px)" />
         <source src="/media/hero.mp4" type="video/mp4" />
       </video>
     </div>
@@ -266,7 +267,7 @@ const eco: EcoItem[] = [
           <div class="media"><Picture src={img.crowdCity} alt={T.aboutImgAlt} formats={['avif', 'webp']} widths={[640, 1100, 1600, 2000]} sizes="(min-width: 1360px) 1300px, 100vw" /></div>
         </div>
         <dl class="about2-figs reveal">
-          {T.figures.map((f) => <div><dt>{f.dt}</dt><dd><b class="fig-n" data-count={f.dd}>{f.dd}</b>{f.small && <small>{f.small}</small>}</dd><span>{f.note.split('|').map((p) => <span class="nb">{p}</span>)}</span></div>)}
+          {T.figures.map((f) => <div><dt>{f.dt}</dt><dd><b class="fig-n" data-count={f.dd}>{f.dd}</b>{f.small && <small>{f.small}</small>}</dd><dd class="fig-note">{f.note.split('|').map((p) => <span class="nb">{p}</span>)}</dd></div>)}
         </dl>
       </div>
     </div>
@@ -319,7 +320,7 @@ const eco: EcoItem[] = [
               <p class="ed-tag">{p.tagline}</p>
               <p class="ed-sum">{p.summary}</p>
               <ul class="ed-points">{p.points.map((pt) => <li><Icon name="check" />{pt}</li>)}</ul>
-              <a class="link ed-link" href={L(p.href)}>{T.learnMore} <Icon name="arrow" /></a>
+              <a class="link ed-link" href={L(p.href)}>{T.learnMore}<span class="sr-only">: {p.name}</span> <Icon name="arrow" /></a>
             </div>
           </article>
         ))}
@@ -337,7 +338,7 @@ const eco: EcoItem[] = [
               <h3>{p.name}</h3>
               <p class="ed-tag">{p.tagline}</p>
               <div class="ed-links">
-                <a class="link ed-link" href={L(p.href)}>{T.learnMore} <Icon name="arrow" /></a>
+                <a class="link ed-link" href={L(p.href)}>{T.learnMore}<span class="sr-only">: {p.name}</span> <Icon name="arrow" /></a>
                 {p.extra && <a class="link ed-link ed-link--sub" href={L(p.extra.href)}>{p.extra.label} <Icon name="arrow" /></a>}
               </div>
             </div>
