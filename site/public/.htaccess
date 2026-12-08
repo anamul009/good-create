@@ -5,9 +5,14 @@ FileETag None
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Force HTTPS and canonical www host
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  # Force HTTPS. Sakura (and other proxied hosts) terminate SSL in front of Apache, so
+  # %{HTTPS} is never "on" there: also trust the proxy headers, or every request loops.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Sakura-Forwarded-For} ^$
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^ https://www.gc-c.co.jp%{REQUEST_URI} [L,R=301]
+  # Canonical host: gc-c.co.jp -> www.gc-c.co.jp
+  RewriteCond %{HTTP_HOST} ^gc-c\.co\.jp$ [NC]
   RewriteRule ^ https://www.gc-c.co.jp%{REQUEST_URI} [L,R=301]
   # Block hidden files except .well-known
   RewriteRule "(^|/)\.(?!well-known/)" - [F]
@@ -16,12 +21,19 @@ FileETag None
   RewriteCond %{REQUEST_URI} !^/api/
   RewriteRule ^ - [R=405,L]
   # Old WordPress probes return 410 Gone
-  RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json) - [G,L]
+  RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json|wp-includes|feed|comments/feed|author|elementor-hf)(/|$) - [G,L]
+  RewriteRule ^wp-(login|signup|cron|trackback)\.php$ - [G,L]
   # Old WordPress pages -> new Japanese pages (keeps search rankings and bookmarks)
   RewriteRule ^pop/?$ /technology/ [R=301,L]
-  RewriteRule ^contact_us/?$ /contact/ [R=301,L]
+  RewriteRule ^(contact_us|toi-mae)/?$ /contact/ [R=301,L]
+  RewriteRule ^category/ /news/ [R=301,L]
   RewriteRule ^(privacy_policy|personal_information)/?$ /privacy/ [R=301,L]
   RewriteRule ^(website_production|web_marketing)/?$ /solutions/#digital [R=301,NE,L]
+  # Old news posts that have a new article page
+  RewriteRule ^2023/12/18/ /news/2023-12-18-capital-alliance/ [R=301,L]
+  RewriteRule ^2025/04/25/ /news/2025-04-25-japan-resilience-award/ [R=301,L]
+  RewriteRule ^2025/06/16/ /news/2025-06-16-halal-certification/ [R=301,L]
+  # Older news posts -> news list
   RewriteRule ^20[0-9]{2}/[0-9]{2}/[0-9]{2}/ /news/ [R=301,L]
   # Old brochure PDFs -> self-hosted copies
   RewriteRule ^wp-content/uploads/2026/11/ato-creator-panfu\.pdf$ /docs/atcreator-brochure.pdf [R=301,L]
@@ -41,8 +53,17 @@ FileETag None
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always unset X-Powered-By
   Header unset X-Powered-By
-  <FilesMatch "\.(css|js|woff2?|svg)$">
+  # Long cache only for files whose URL changes when they change:
+  # /_astro/* (content-hashed names) and /js/*.js (loaded with ?v=<hash>).
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Pages: always check for a newer version, so updates show up at once
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
 

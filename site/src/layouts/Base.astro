@@ -10,10 +10,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import jpFont from '../assets/fonts/gc-noto-jp.woff2?url';
 
-interface Props { title?: string; description?: string; overlay?: boolean; }
+interface Props { title?: string; description?: string; overlay?: boolean; noindex?: boolean; }
 const lang = getLang(Astro.url);
 const T = t(lang);
-const { title, overlay = true, description = T.defaultDescription } = Astro.props;
+const { title, overlay = true, description = T.defaultDescription, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${T.siteName}` : T.defaultTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`/og/${lang}.png`, Astro.site).href;
@@ -70,11 +70,14 @@ const csp = [
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === defaultLang)!.href} />
+    {noindex ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonical} />
+      {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+      <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === defaultLang)!.href} />
+    </>}
     <meta name="theme-color" content="#0a1730" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={T.siteName} />
     <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
