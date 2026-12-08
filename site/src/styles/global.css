@@ -1248,3 +1248,16 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 :lang(ja) :is(.pvm-row p, .card .big) { font-feature-settings: "palt" 1; letter-spacing: .05em; line-height: 1.6; }
 .office .tel-k { margin-right: .45em; color: var(--text-3); font-weight: 600; }
 .office .tel a, .office .tel .num { white-space: nowrap; }
+
+/* ── Key figures upgrade (2026-12-08): finer, larger numerals; accent rule; count-up in site.js ── */
+.about2-figs dt { display: flex; align-items: center; gap: .6rem; }
+.about2-figs dt::before { content: ""; width: 1.25rem; height: 1px; background: var(--magenta); flex: none; }
+.about2-figs dd { margin: .9rem 0 .55rem; font-size: clamp(2.5rem, 1.2rem + 2.4vw, 3.9rem); font-weight: 300; letter-spacing: -.045em; white-space: nowrap; }
+.about2-figs .fig-n { font-weight: inherit; font-variant-numeric: tabular-nums lining-nums; }
+.about2-figs dd small { font-size: .3em; font-weight: 600; letter-spacing: .02em; margin-left: .3em; vertical-align: .15em; }
+.about2-figs span { font-size: .84rem; text-wrap: balance; }
+:lang(ja) .about2-figs span { word-break: auto-phrase; overflow-wrap: anywhere; }
+@media (min-width: 900px) { .about2-figs > div { padding: 2.25rem 2.1rem 2.3rem; } }
+.about2-figs dt { white-space: nowrap; }
+.about2-figs .nb { display: inline-block; }
+@media (max-width: 480px) { .about2-figs dt { gap: .45rem; letter-spacing: .1em; } .about2-figs dt::before { width: .75rem; } }

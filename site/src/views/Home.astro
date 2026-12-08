@@ -34,9 +34,9 @@ const T = {
     message: 'Message from the President',
     figures: [
       { dt: 'Founded', dd: '2000', small: '', note: 'Marugame, Kagawa' },
-      { dt: '@POP patents', dd: '4', small: ' countries', note: 'Japan · US · China · Korea' },
-      { dt: 'Partner countries', dd: '7', small: '', note: 'MOU & joint ventures' },
-      { dt: 'Offices', dd: '3', small: '', note: 'Marugame · Takamatsu · Tokyo' },
+      { dt: '@POP patents', dd: '4', small: ' countries', note: 'JP · US · CN · KR, plus PCT' },
+      { dt: 'Partners', dd: '7', small: ' countries', note: 'MOU & joint ventures' },
+      { dt: 'Award', dd: '2025', small: '', note: 'Inaugural Minister’s Award for National Resilience' },
     ],
     whyEyebrow: 'Why Good Create',
     whyTitle: 'Built for the moments when trust cannot fail.',
@@ -87,9 +87,9 @@ const T = {
     message: '代表挨拶',
     figures: [
       { dt: '創業', dd: '2000', small: '年', note: '香川県丸亀市' },
-      { dt: '@POP 特許', dd: '4', small: 'か国', note: '日本 · 米国 · 中国 · 韓国' },
-      { dt: 'パートナー国', dd: '7', small: 'か国', note: 'MOU・合弁事業' },
-      { dt: '拠点', dd: '3', small: '拠点', note: '丸亀 · 高松 · 東京' },
+      { dt: '@POP 特許', dd: '4', small: 'か国', note: '日米中韓 + PCT' },
+      { dt: 'パートナー', dd: '7', small: 'か国', note: 'MOU・合弁事業' },
+      { dt: '大臣賞', dd: '2025', small: '年', note: '初代|国土強靱化|担当大臣賞' },
     ],
     whyEyebrow: 'Why Good Create',
     whyTitle: '信頼が揺らいではならない場面のために。',
@@ -266,7 +266,7 @@ const eco: EcoItem[] = [
           <div class="media"><Picture src={img.crowdCity} alt={T.aboutImgAlt} formats={['avif', 'webp']} widths={[640, 1100, 1600, 2000]} sizes="(min-width: 1360px) 1300px, 100vw" /></div>
         </div>
         <dl class="about2-figs reveal">
-          {T.figures.map((f) => <div><dt>{f.dt}</dt><dd>{f.dd}{f.small && <small>{f.small}</small>}</dd><span>{f.note}</span></div>)}
+          {T.figures.map((f) => <div><dt>{f.dt}</dt><dd><b class="fig-n" data-count={f.dd}>{f.dd}</b>{f.small && <small>{f.small}</small>}</dd><span>{f.note.split('|').map((p) => <span class="nb">{p}</span>)}</span></div>)}
         </dl>
       </div>
     </div>

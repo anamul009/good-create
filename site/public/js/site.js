@@ -177,6 +177,36 @@
     steps.forEach(function (s) { sio.observe(s); });
   });
 
+  /* ── Key figures: count up once when the card scrolls into view ── */
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var runCount = function (el) {
+      var end = parseInt(el.getAttribute('data-count'), 10);
+      if (isNaN(end)) return;
+      // years count the last stretch only (1975→2000), small numbers from 0
+      var start = end > 1000 ? end - 25 : 0, dur = 1400, t0 = null;
+      el.setAttribute('aria-hidden', 'true');
+      var step = function (ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(start + (end - start) * e));
+        if (p < 1) requestAnimationFrame(step); else { el.textContent = String(end); el.removeAttribute('aria-hidden'); }
+      };
+      el.textContent = String(start);
+      requestAnimationFrame(step);
+    };
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        if (en.target.hasAttribute('data-count')) runCount(en.target);
+        else en.target.querySelectorAll('[data-count]').forEach(runCount);
+      });
+    }, { threshold: 0.5 });
+    var groups = [];
+    counters.forEach(function (c) { var g = c.closest('dl') || c; if (groups.indexOf(g) < 0) { groups.push(g); cio.observe(g); } });
+  }
+
   /* ── Time-limited items (hero latest news): remove once data-expires has passed ── */
   document.querySelectorAll('[data-expires]').forEach(function (el) {
     var t = Date.parse(el.getAttribute('data-expires'));
