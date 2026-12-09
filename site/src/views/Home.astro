@@ -218,6 +218,33 @@ const eco: EcoItem[] = [
     href: '/solutions/atcreator/', icon: 'layers', image: creator.hero, phone: creatorPhone, extra: { label: T.digitalMore, href: '/solutions/#digital' },
   },
 ];
+// Business domains (事業領域): the homepage groups products into three areas
+const D = {
+  en: {
+    domains: [
+      { key: 'security', name: 'Security', aud: 'Government & enterprise', desc: 'Private communication and dedicated devices for government, defence and critical organisations. With @POP, personal data never sits on a central server.' },
+      { key: 'life', name: 'Life & society', aud: 'Homes, municipalities & communities', desc: 'For homes, care facilities, municipalities and communities worldwide: TV-based digital services, a certified social platform and trust for physical assets.' },
+      { key: 'digital', name: 'Digital', aud: 'Shops & small businesses', desc: 'Helping shops and small businesses go digital, with no-code store apps, web design and marketing.' },
+    ],
+    base: 'Every business runs on one foundation: our patented technology @POP.',
+    baseLink: 'About @POP',
+  },
+  ja: {
+    domains: [
+      { key: 'security', name: 'セキュリティ事業', en: 'Security', aud: '官公庁・企業', desc: '政府・防衛・重要機関のための、情報を残さない通信と専用端末。@POP により、中央のサーバーに個人情報を置きません。' },
+      { key: 'life', name: 'ライフ・社会事業', en: 'Life & Society', aud: '家庭・自治体・コミュニティ', desc: 'ご家庭や介護施設、自治体、そして世界のコミュニティへ。テレビで使えるデジタルサービス、認証済みのSNS、実物資産のトラストを提供します。' },
+      { key: 'digital', name: 'デジタル事業', en: 'Digital', aud: '店舗・中小企業', desc: '店舗や中小企業のデジタル化を、ノーコードの店舗アプリ制作と、ホームページ制作・WEBマーケティングで支援します。' },
+    ],
+    base: 'すべての事業は、特許技術 @POP を共通の基盤としています。',
+    baseLink: '@POP について',
+  },
+}[lang];
+const byKey = (k: string) => eco.find((e) => e.key === k)!;
+const domainItems: Record<string, { name: string; tagline: string; href: string; status?: string }[]> = {
+  security: [byKey('securitytalk'), byKey('secure-device')],
+  life: [byKey('waravi'), byKey('halal-sns'), byKey('tsugite')],
+  digital: [byKey('atcreator'), { name: T.digitalMore, tagline: T.digital, href: '/solutions/#digital' }],
+};
 ---
 <Base>
   <!-- ═══ Hero ═══ -->
@@ -314,45 +341,32 @@ const eco: EcoItem[] = [
         <a class="btn btn--outline reveal" href={L('/solutions/')}>{T.allSolutions} <Icon name="arrow" /></a>
       </div>
 
-      <div class="ed-rows">
-        {eco.slice(0, 4).map((p, i) => (
-          <article class:list={['ed-row', i % 2 === 1 && 'ed-row--flip', `ed--${p.key}`]}>
-            <a class="ed-media reveal" href={L(p.href)} tabindex="-1" aria-hidden="true">
-              {p.art ? <SolutionArt kind={p.art} /> : p.image && <Picture src={p.image} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
-              {p.status && <span class="ed-badge">{p.status}</span>}
-            </a>
-            <div class="ed-body reveal">
-              <div class="ed-meta"><span class="ed-num">{String(i + 1).padStart(2, '0')}</span><span class="ed-cat">{p.cat}</span></div>
-              <h3>{p.name}</h3>
-              <p class="ed-tag">{p.tagline}</p>
-              <p class="ed-sum">{p.summary}</p>
-              <ul class="ed-points">{p.points.map((pt) => <li><Icon name="check" />{pt}</li>)}</ul>
-              <a class="link ed-link" href={L(p.href)}>{T.learnMore}<span class="sr-only">: {p.name}</span> <Icon name="arrow" /></a>
+      <div class="doms">
+        {D.domains.map((d, i) => (
+          <article class:list={['dom', `dom--${d.key}`, i % 2 === 1 && 'dom--flip']} aria-labelledby={`dom-${d.key}`}>
+            <div class:list={['dom-media', 'reveal', d.key === 'digital' && 'ed-media--phone']}>
+              {d.key === 'security' && <Picture src={solutionMedia.securitytalk.feature} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
+              {d.key === 'life' && <Picture src={img.waraviTv} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
+              {d.key === 'digital' && <Picture src={creatorPhone} alt="" formats={['avif', 'webp']} widths={[240, 480]} sizes="240px" />}
+            </div>
+            <div class="dom-body reveal">
+              <div class="dom-meta"><span class="dom-num">{String(i + 1).padStart(2, '0')}</span><span class="dom-aud">{d.aud}</span></div>
+              <h3 id={`dom-${d.key}`}>{d.name}{'en' in d && <small lang="en">{d.en}</small>}</h3>
+              <p class="dom-desc">{d.desc}</p>
+              <ul class="dom-products">
+                {domainItems[d.key].map((p) => (
+                  <li><a href={L(p.href)}>
+                    <span class="dp-name">{p.name}{p.status && p.status.length <= 10 && <em>{p.status}</em>}</span>
+                    <span class="dp-tag">{p.tagline}</span>
+                    <Icon name="arrow" />
+                  </a></li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
       </div>
-
-      <div class="ed-pair">
-        {eco.slice(4).map((p, i) => (
-          <article class:list={['ed-mini', 'reveal', `ed--${p.key}`]}>
-            <a class:list={['ed-media', 'ed-media--mini', p.phone && 'ed-media--phone']} href={L(p.href)} tabindex="-1" aria-hidden="true">
-              {p.phone ? <Picture src={p.phone} alt="" formats={['avif', 'webp']} widths={[200, 400]} sizes="200px" />
-                : p.image && <Picture src={p.image} alt="" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 960px) 25vw, 100vw" />}
-              {p.status && <span class="ed-badge">{p.status}</span>}
-            </a>
-            <div class="ed-body">
-              <div class="ed-meta"><span class="ed-num">{String(i + 5).padStart(2, '0')}</span><span class="ed-cat">{p.cat}</span></div>
-              <h3>{p.name}</h3>
-              <p class="ed-tag">{p.tagline}</p>
-              <div class="ed-links">
-                <a class="link ed-link" href={L(p.href)}>{T.learnMore}<span class="sr-only">: {p.name}</span> <Icon name="arrow" /></a>
-                {p.extra && <a class="link ed-link ed-link--sub" href={L(p.extra.href)}>{p.extra.label} <Icon name="arrow" /></a>}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <p class="dom-base reveal"><span>{D.base}</span><a class="link" href={L('/technology/')}>{D.baseLink} <Icon name="arrow" /></a></p>
     </div>
   </section>
 

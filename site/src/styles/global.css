@@ -1433,3 +1433,37 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .smap ul { list-style: none; margin: 0; padding: 0; }
 .smap li { border-bottom: 1px solid var(--line); }
 .smap li a { display: block; padding: .7rem 0; font-size: .95rem; color: var(--text-2); }
+
+/* ── Home Business: three business domains (事業領域) ── */
+.doms { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); border-top: 2px solid var(--navy-900); }
+.dom { display: grid; grid-template-columns: 1fr; gap: clamp(1.75rem, 1.2rem + 2vw, 4rem); padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); border-bottom: 1px solid var(--line); align-items: center; }
+@media (min-width: 960px) {
+  .dom { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .dom--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .dom--flip .dom-media { order: 2; }
+}
+.dom-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-900); box-shadow: var(--shadow); }
+.dom-media:not(.ed-media--phone) picture, .dom-media:not(.ed-media--phone) img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dom-media.ed-media--phone picture { position: absolute; inset: 9% 0; display: flex; justify-content: center; }
+.dom-media.ed-media--phone img { width: auto; height: 100%; object-fit: contain; }
+.dom--security .dom-media img { object-position: center 78%; }
+.dom-media.ed-media--phone { aspect-ratio: 4 / 3; }
+.dom-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.dom-num { font-size: 2.6rem; font-weight: 300; line-height: 1; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.dom-aud { font-size: .78rem; font-weight: 700; letter-spacing: .1em; color: var(--steel); padding: .35rem .75rem; border: 1px solid rgba(43,74,128,.25); border-radius: 4px; }
+.dom h3 { font-size: clamp(1.5rem, 1.25rem + .9vw, 2.1rem); margin: 0 0 .9rem; letter-spacing: .02em; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.dom h3 small { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
+.dom-desc { color: var(--text-2); margin: 0 0 1.5rem; max-width: 36em; }
+.dom-products { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.dom-products li { border-bottom: 1px solid var(--line); }
+.dom-products a { display: grid; grid-template-columns: 1fr 18px; gap: .15rem 1rem; align-items: center; padding: 1rem .25rem; transition: background .25s var(--ease), padding .3s var(--ease); }
+@media (min-width: 640px) { .dom-products a { grid-template-columns: minmax(10rem, 15rem) 1fr 18px; } }
+.dom-products a:hover { background: var(--bg-soft); padding-left: .75rem; }
+.dp-name { font-weight: 700; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.dp-name em { font-style: normal; font-size: .66rem; font-weight: 700; letter-spacing: .06em; color: var(--steel); background: rgba(43,74,128,.08); padding: .15rem .45rem; border-radius: 3px; }
+.dp-tag { font-size: .9rem; color: var(--text-2); grid-column: 1; }
+@media (min-width: 640px) { .dp-tag { grid-column: auto; } }
+.dom-products svg { width: 16px; height: 16px; color: var(--steel); grid-row: 1 / span 2; grid-column: 2; transition: transform .3s var(--ease); }
+@media (min-width: 640px) { .dom-products svg { grid-row: auto; grid-column: auto; } }
+.dom-products a:hover svg { transform: translateX(3px); }
+.dom-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 2rem 0 0; padding: 1.25rem 1.5rem; background: var(--bg-soft); border-left: 3px solid var(--magenta); border-radius: 0 8px 8px 0; color: var(--text-2); font-size: .95rem; }
