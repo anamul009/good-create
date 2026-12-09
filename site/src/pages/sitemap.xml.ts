@@ -5,7 +5,7 @@ import { getContent } from '../data/site';
 const paths = (): string[] => {
   const { solutions, news } = getContent('ja');
   return [
-    '/', '/technology/', '/solutions/', ...solutions.map((s) => `/solutions/${s.slug}/`), '/solutions/atcreator/',
+    '/', '/technology/', '/solutions/', ...solutions.map((s) => `/solutions/${s.slug}/`), '/solutions/atcreator/', '/solutions/web/',
     '/company/', '/news/', ...news.map((n) => `/news/${n.slug}/`), '/trust/', '/contact/', '/privacy/', '/sitemap/',
   ];
 };

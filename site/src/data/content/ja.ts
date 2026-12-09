@@ -12,6 +12,7 @@ export const company: typeof En.company = {
   capital: '2億5,817万5,000円',
   authorizedShares: '50,000株',
   issuedShares: '3,627株',
+  employees: '10名',
   officers: [
     { role: '代表取締役社長', name: '山本 真大' },
     // TODO: 取締役会長 兼 CTO の漢字表記を確認のうえ追加（英語版: Hiroshi Inage）
@@ -229,10 +230,12 @@ export const digitalServices: typeof En.digitalServices = [
   {
     name: 'ホームページ制作',
     body: 'セキュリティに配慮したコーポレートサイト・サービスサイトの企画・制作・保守。',
+    href: '/solutions/web/',
   },
   {
     name: 'WEBマーケティング',
     body: '検索・コンテンツ・キャンペーン施策で、ウェブサイトを事業の成果につなげます。',
+    href: '/solutions/web/#marketing',
   },
 ] as typeof En.digitalServices;
 
@@ -295,7 +298,7 @@ export const nav: NavItem[] = [
       { label: '公式ハラールSNS', href: '/solutions/halal-sns/', desc: 'ソーシャルプラットフォーム' },
       { label: 'TSUGITE', href: '/solutions/tsugite/', desc: '実物資産のトラスト' },
       { label: '@CREATOR', href: '/solutions/atcreator/', desc: '店舗アプリ ビルドシステム' },
-      { label: 'デジタルサービス', href: '/solutions/#digital', desc: 'ホームページ制作 · WEBマーケティング' },
+      { label: 'ホームページ制作・WEBマーケティング', href: '/solutions/web/', desc: 'Web制作 · SEO · 印刷物' },
     ],
   },
   {

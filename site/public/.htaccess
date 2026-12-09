@@ -28,7 +28,8 @@ FileETag None
   RewriteRule ^(contact_us|toi-mae)/?$ /contact/ [R=301,L]
   RewriteRule ^category/ /news/ [R=301,L]
   RewriteRule ^(privacy_policy|personal_information)/?$ /privacy/ [R=301,L]
-  RewriteRule ^(website_production|web_marketing)/?$ /solutions/#digital [R=301,NE,L]
+  RewriteRule ^website_production/?$ /solutions/web/ [R=301,L]
+  RewriteRule ^web_marketing/?$ /solutions/web/#marketing [R=301,NE,L]
   # Old news posts that have a new article page
   RewriteRule ^2023/12/18/ /news/2023-12-18-capital-alliance/ [R=301,L]
   RewriteRule ^2025/04/25/ /news/2025-04-25-japan-resilience-award/ [R=301,L]

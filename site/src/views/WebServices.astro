@@ -1,0 +1,157 @@
+---
+// Web production & web marketing. Content carried over from the original
+// gc-c.co.jp pages /website_production/ and /web_marketing/.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import LocalNav from '../components/LocalNav.astro';
+import Cta from '../components/Cta.astro';
+import { getLang, localize } from '../i18n';
+
+const lang = getLang(Astro.url);
+const L = (href: string) => localize(lang, href);
+
+const T = {
+  ja: {
+    title: 'ホームページ制作・WEBマーケティング',
+    desc: 'グッドクリエイトのホームページ制作とWEBマーケティング。ECサイト、SEO、印刷物まで、ビジネスに必要なものをワンストップで。見込み顧客を集める「ターゲットSEO」。',
+    crumbs: ['ソリューション', 'ホームページ制作・WEBマーケティング'],
+    eyebrow: 'Web Production & Marketing',
+    h1: '作るだけで終わらない、成果につながるウェブを。',
+    lead: 'ホームページ制作から集客まで。ビジネスに必要なものを、ワンストップでご提供します。',
+    secs: ['ホームページ制作', 'WEBマーケティング', 'ご利用料金'],
+    webTitle: 'ビジネスに必要なものを、ワンストップで。',
+    webLead: '弊社はホームページを作るだけではありません。ECサイト（オンラインショップ）の開発から、Google検索で上位に表示させる施策（SEO）、名刺やチラシ、ポスター、POP、パワーポイント資料のような印刷物の制作まで、ビジネスに必要なものを全てワンストップでご提供いたします。',
+    services: [
+      ['layers', 'ホームページ制作', 'コーポレートサイト・サービスサイトの企画から公開まで。'],
+      ['tag', 'ECサイト開発', 'オンラインショップの構築で、販路をウェブへ広げます。'],
+      ['globe', 'SEO（検索上位化）', 'Google検索で見つけてもらうための施策をご提案します。'],
+      ['users', '印刷物制作', '名刺・チラシ・ポスター・POP・プレゼン資料まで対応します。'],
+    ],
+    webFlowTitle: '制作の流れ',
+    webFlow: ['ヒアリング', 'お見積もり', 'ご契約・制作開始', 'リサーチ・企画・戦略立案', 'デザイン・コーディング', 'テスト運用・ご確認', '公開・納品'],
+    mkTitle: 'ターゲットSEOで集客。',
+    mkLead: 'グッドクリエイトは、これまでのSEOの実績とノウハウから見込み顧客を徹底的に分析する「ターゲットSEO」で、従来型のSEOでは難しかった問題を解決しています。',
+    oldLabel: '従来のSEO',
+    oldTitle: '検索エンジンに向けた施策',
+    old: ['見込み顧客以外の訪問者も多く集まる', 'アクセスが増えても、成果につながりにくいことがある'],
+    newLabel: 'ターゲットSEO',
+    newTitle: '見込み顧客に向けた施策',
+    new: ['成果を見込める「見込み顧客」を中心に呼び込む', 'お問い合わせ件数や売り上げのアップに効果的につながる'],
+    mkSvcTitle: 'ターゲットSEOのサービス内容',
+    mkSvcLead: 'サイトの状況を調査・分析したうえで、問題点に合わせて内部施策・外部施策・コンテンツ施策をご提案します。',
+    mkSvc: [
+      ['layers', '内部施策', 'サイトの構造や記述を整え、検索エンジンに正しく評価されるサイトにします。'],
+      ['nodes', '外部施策', '外部からの評価を高め、サイトの信頼性を育てます。'],
+      ['tag', 'コンテンツ施策', '見込み顧客が探している情報に合わせたページづくりをご提案します。'],
+    ],
+    mkFlowTitle: '施策の流れ',
+    mkFlow: ['ヒアリング', 'お見積もり', 'ご契約・制作開始', 'サイト解析・制作・施策', 'テスト運用・ご確認', '効果検証・追加施策'],
+    priceTitle: 'ご利用料金',
+    price: 'ご利用料金は、内容に合わせてお見積りいたします。まずはお気軽にご相談ください。',
+    priceBtn: 'お見積り・ご相談',
+  },
+  en: {
+    title: 'Web production & marketing',
+    desc: 'Good Create web production and web marketing: websites, online shops, SEO and print, all from one team. "Target SEO" that brings in the customers who matter.',
+    crumbs: ['Solutions', 'Web production & marketing'],
+    eyebrow: 'Web Production & Marketing',
+    h1: 'Websites that do more than exist: they deliver results.',
+    lead: 'From building your website to bringing in customers, everything your business needs, from one team.',
+    secs: ['Web production', 'Web marketing', 'Pricing'],
+    webTitle: 'Everything your business needs, from one team.',
+    webLead: 'We do more than build websites. From online shops and search optimisation (SEO) to print work such as business cards, flyers, posters, in-store displays and presentation slides, we provide everything your business needs in one place.',
+    services: [
+      ['layers', 'Website production', 'Corporate and service sites, from planning to launch.'],
+      ['tag', 'Online shops', 'E-commerce sites that take your sales online.'],
+      ['globe', 'SEO', 'Measures that help customers find you on Google.'],
+      ['users', 'Print and slides', 'Business cards, flyers, posters, displays and presentations.'],
+    ],
+    webFlowTitle: 'How we work',
+    webFlow: ['Consultation', 'Estimate', 'Contract and kick-off', 'Research, planning and strategy', 'Design and coding', 'Testing and your review', 'Launch and delivery'],
+    mkTitle: 'Bring in customers with Target SEO.',
+    mkLead: 'Drawing on our SEO track record, our "Target SEO" analyses your prospective customers in depth, solving problems that conventional SEO struggles with.',
+    oldLabel: 'Conventional SEO',
+    oldTitle: 'Optimised for search engines',
+    old: ['Brings in many visitors who are not prospective customers', 'More traffic does not always mean more results'],
+    newLabel: 'Target SEO',
+    newTitle: 'Optimised for prospective customers',
+    new: ['Brings in the visitors most likely to become customers', 'Turns traffic into more enquiries and more sales'],
+    mkSvcTitle: 'What Target SEO covers',
+    mkSvcLead: 'We study and analyse your site, then propose on-site, off-site and content measures to match the problems we find.',
+    mkSvc: [
+      ['layers', 'On-site', 'We structure your site so that search engines understand and rate it properly.'],
+      ['nodes', 'Off-site', 'We build your site’s reputation and trust from outside.'],
+      ['tag', 'Content', 'We plan pages around the information your prospective customers are looking for.'],
+    ],
+    mkFlowTitle: 'How it works',
+    mkFlow: ['Consultation', 'Estimate', 'Contract and kick-off', 'Site analysis and measures', 'Testing and your review', 'Results review and next steps'],
+    priceTitle: 'Pricing',
+    price: 'Pricing is quoted to match your needs. Please feel free to contact us.',
+    priceBtn: 'Request a quote',
+  },
+}[lang];
+const secs = [
+  { id: 'web', label: T.secs[0], on: true },
+  { id: 'marketing', label: T.secs[1], on: true },
+  { id: 'pricing', label: T.secs[2], on: true },
+];
+---
+<Base title={T.title} description={T.desc}>
+  <PageHero crumbs={[{ label: T.crumbs[0], href: L('/solutions/') }, { label: T.crumbs[1] }]} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} />
+  <LocalNav items={secs} title={T.title} />
+
+  <section id="web" class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal"><b>01</b>{T.secs[0]}</span>
+        <h2 class="h2 reveal">{T.webTitle}</h2>
+        <p class="lead reveal">{T.webLead}</p>
+      </div>
+      <div class="ws-grid">
+        {T.services.map(([icon, h, p]) => (
+          <div class="ws-card reveal"><span class="ws-ico"><Icon name={icon} /></span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      <h3 class="ws-flow-title reveal">{T.webFlowTitle}</h3>
+      <ol class="ws-flow reveal">{T.webFlow.map((s, i) => <li><b>{String(i + 1).padStart(2, '0')}</b><span>{s}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="marketing" class="section section--soft">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal"><b>02</b>{T.secs[1]}</span>
+        <h2 class="h2 reveal">{T.mkTitle}</h2>
+        <p class="lead reveal">{T.mkLead}</p>
+      </div>
+      <div class="ws-compare reveal">
+        <div><span class="ws-label">{T.oldLabel}</span><h3>{T.oldTitle}</h3><ul>{T.old.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="is-good"><span class="ws-label">{T.newLabel}</span><h3>{T.newTitle}</h3><ul>{T.new.map((x) => <li><Icon name="check" />{x}</li>)}</ul></div>
+      </div>
+      <h3 class="ws-flow-title reveal">{T.mkSvcTitle}</h3>
+      <p class="ws-sub reveal">{T.mkSvcLead}</p>
+      <div class="ws-grid ws-grid--3">
+        {T.mkSvc.map(([icon, h, p]) => (
+          <div class="ws-card reveal"><span class="ws-ico"><Icon name={icon} /></span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      <h3 class="ws-flow-title reveal">{T.mkFlowTitle}</h3>
+      <ol class="ws-flow reveal">{T.mkFlow.map((s, i) => <li><b>{String(i + 1).padStart(2, '0')}</b><span>{s}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="wrap">
+      <div class="ws-price reveal">
+        <div>
+          <span class="eyebrow"><b>03</b>{T.secs[2]}</span>
+          <p>{T.price}</p>
+        </div>
+        <a class="btn btn--primary" href={L('/contact/')}>{T.priceBtn} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

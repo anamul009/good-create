@@ -35,7 +35,7 @@ const T = {
     pvm: ['Philosophy', 'Vision', 'Mission'],
     profileTitle: 'Company profile',
     asOf: 'As of November 2026',
-    rows: ['Company name', 'Established', 'Capital', 'Authorized shares', 'Issued shares', 'Officers', 'Business', 'Advisors', 'Banks'],
+    rows: ['Company name', 'Established', 'Capital', 'Authorized shares', 'Issued shares', 'Officers', 'Business', 'Advisors', 'Banks', 'Employees'],
     historyTitle: 'Our journey',
     historyLead: 'From a software company in Kagawa to a provider of trust infrastructure for governments around the world.',
     officesTitle: 'Kagawa and Tokyo',
@@ -62,7 +62,7 @@ const T = {
     pvm: ['企業理念', 'ビジョン', 'ミッション'],
     profileTitle: '会社概要',
     asOf: '2026年11月現在',
-    rows: ['商号', '設立', '資本金', '発行可能株式総数', '発行済株式総数', '役員', '事業内容', '顧問', '取引銀行'],
+    rows: ['商号', '設立', '資本金', '発行可能株式総数', '発行済株式総数', '役員', '事業内容', '顧問', '取引銀行', '従業員数'],
     historyTitle: '沿革',
     historyLead: '香川のソフトウェア企業から、世界の政府機関に信頼インフラを届ける企業へ。',
     officesTitle: '香川と東京の3拠点',
@@ -124,6 +124,7 @@ const telHref = (tel: string) => `tel:+81${tel.replace(/^0/, '').replace(/-/g, '
           <div><dt>{T.rows[6]}</dt><dd><ul class="dotted">{company.business.map((b) => <li>{b}</li>)}</ul></dd></div>
           <div><dt>{T.rows[7]}</dt><dd><ul>{company.advisors.map((a) => <li>{a.role}<span class="muted">{`  ${a.name}`}</span></li>)}</ul></dd></div>
           <div><dt>{T.rows[8]}</dt><dd><ul>{company.banks.map((b) => <li>{b}</li>)}</ul></dd></div>
+          <div><dt>{T.rows[9]}</dt><dd>{company.employees}</dd></div>
         </dl>
       </div>
     </div>

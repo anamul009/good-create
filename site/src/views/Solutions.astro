@@ -82,7 +82,7 @@ const T = {
             <span class="ico"><Icon name={['layers', 'globe', 'bolt'][i]} /></span>
             <h3>{d.name}</h3>
             <p>{d.body}</p>
-            {d.href && <a class="link card-link" href={localize(lang, d.href)}>{T.brochure}<span class="sr-only">: {d.name}</span> <Icon name="arrow" /></a>}
+            {d.href && <a class="link card-link" href={localize(lang, d.href)}>{d.href.startsWith('/solutions/web') ? (lang === 'ja' ? '詳しく見る' : 'Learn more') : T.brochure}<span class="sr-only">: {d.name}</span> <Icon name="arrow" /></a>}
           </div>
         ))}
       </div>

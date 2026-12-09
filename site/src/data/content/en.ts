@@ -10,6 +10,7 @@ export const company = {
   capital: '¥258,175,000',
   authorizedShares: '50,000',
   issuedShares: '3,627',
+  employees: '10',
   officers: [
     { role: 'Representative Director & President', name: 'Masahiro Yamamoto' },
     // CONFIRM spelling: PDFs show both "Inage" and "Inamo".
@@ -339,10 +340,12 @@ export const digitalServices = [
   {
     name: 'Website production',
     body: 'Corporate and service websites designed, built and maintained with security in mind.',
+    href: '/solutions/web/',
   },
   {
     name: 'Web marketing',
     body: 'Search, content and campaign support that turns a website into a business channel.',
+    href: '/solutions/web/#marketing',
   },
 ];
 
@@ -413,7 +416,7 @@ export const nav: NavItem[] = [
       { label: 'Official Halal SNS', href: '/solutions/halal-sns/', desc: 'Social platform' },
       { label: 'TSUGITE', href: '/solutions/tsugite/', desc: 'Physical asset trust' },
       { label: '@CREATOR', href: '/solutions/atcreator/', desc: 'Store-app builder' },
-      { label: 'Digital services', href: '/solutions/#digital', desc: 'Web production · marketing' },
+      { label: 'Web production & marketing', href: '/solutions/web/', desc: 'Websites · SEO · print' },
     ],
   },
   {

@@ -58,6 +58,7 @@ const T = {
     creatorTag: 'Your own store app — no code required.',
     creatorPoints: ['8 industry templates', 'Booking, coupons, stamps and EC built in', 'Operations can be fully outsourced'],
     digitalMore: 'Web production & marketing',
+    webTag: 'Websites, online shops, SEO and print, from one team.',
     allSolutions: 'All solutions',
     digital: 'Digital services',
     digitalDesc: 'No-code apps, web production and marketing for businesses.',
@@ -111,6 +112,7 @@ const T = {
     creatorTag: '自社の店舗アプリを、ノーコードで。',
     creatorPoints: ['8種類の業種別テンプレート', '予約・クーポン・スタンプ・ECを標準搭載', '運用代行にも対応'],
     digitalMore: 'ホームページ制作・WEBマーケティング',
+    webTag: 'ECサイト・SEO・印刷物まで、ワンストップで。',
     allSolutions: 'ソリューション一覧',
     digital: 'デジタルサービス',
     digitalDesc: 'ノーコードアプリ、ホームページ制作、WEBマーケティング。',
@@ -243,7 +245,7 @@ const byKey = (k: string) => eco.find((e) => e.key === k)!;
 const domainItems: Record<string, { name: string; tagline: string; href: string; status?: string }[]> = {
   security: [byKey('securitytalk'), byKey('secure-device')],
   life: [byKey('waravi'), byKey('halal-sns'), byKey('tsugite')],
-  digital: [byKey('atcreator'), { name: T.digitalMore, tagline: T.digital, href: '/solutions/#digital' }],
+  digital: [byKey('atcreator'), { name: T.digitalMore, tagline: T.webTag, href: '/solutions/web/' }],
 };
 ---
 <Base>
