@@ -1340,3 +1340,46 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 @media (prefers-reduced-motion: reduce) {
   .img-rv, .img-rv img, .page-hero .cover { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* ── Homepage pass 2 (2026-12-09) ── */
+/* Recognition: show the whole award photo so the banner reads in full; heading first on phones */
+.recog-grid--v2 .media { aspect-ratio: 1400 / 889; }
+@media (max-width: 959px) { .recog-grid--v2 > :first-child { order: 2; } }
+/* SecurityTalk row: frame the hands and phone, not the dark top */
+.ed--securitytalk .ed-media img { object-position: center 78%; }
+/* @CREATOR mini card: the real app mockup on a soft navy stage */
+.ed-media--phone { background: radial-gradient(70% 80% at 50% 60%, #1d3d76 0%, #0d1f42 55%, #060d1c 100%); }
+@media (max-width: 1099px) { .ed-media--phone { aspect-ratio: 16 / 10; } }
+.ed-media--phone picture { position: absolute; inset: 7% 0; width: auto; height: auto; display: flex; justify-content: center; }
+.ed-media--phone img { width: auto; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(0,0,0,.45)); transition: transform .6s var(--ease); }
+.ed-mini:hover .ed-media--phone img { transform: translateY(-4px); }
+/* Global map: larger on phones, cropped to the region that matters */
+@media (max-width: 699px) {
+  .gmap-media { overflow: hidden; }
+  .gmap-media .gmap-svg { width: 128%; margin-left: -21%; }
+}
+/* Hero: soft blur + navy fade behind the text block only, so the map pins recede where the copy sits */
+.hero-shade::before {
+  content: ''; position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  -webkit-mask-image: radial-gradient(55% 60% at 22% 62%, #000 0%, rgba(0,0,0,.6) 50%, transparent 85%);
+  mask-image: radial-gradient(55% 60% at 22% 62%, #000 0%, rgba(0,0,0,.6) 50%, transparent 85%);
+}
+@media (max-width: 767px) {
+  .hero-shade { background: linear-gradient(0deg, rgba(6,13,28,.82) 0%, rgba(6,13,28,.6) 38%, rgba(6,13,28,.15) 62%, rgba(6,13,28,.25) 100%); }
+  .hero-shade::before { -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 45%, transparent 70%); mask-image: linear-gradient(0deg, #000 0%, #000 45%, transparent 70%); }
+}
+/* News list with thumbnails */
+.news-thumb { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--navy-900); }
+.news-thumb img, .news-thumb svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news-thumb img { transition: transform .8s var(--ease); }
+.news-list--thumbs a:hover .news-thumb img { transform: scale(1.05); }
+.news-list--thumbs a { grid-template-columns: 6.5rem 1fr; gap: .35rem 1.1rem; padding: 1.4rem 0; }
+.news-list--thumbs .news-thumb { grid-row: 1 / span 3; align-self: start; }
+@media (min-width: 700px) {
+  .news-list--thumbs a { grid-template-columns: 7.5rem 6.5rem 8.5rem 1fr 18px; gap: .4rem 1.5rem; }
+  .news-list--thumbs .news-thumb { grid-row: auto; align-self: center; }
+}
+/* Contact band → footer: a fine magenta hairline so the two dark blocks read as separate */
+.site-footer { position: relative; }
+.site-footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, rgba(224,0,127,0) 0%, rgba(224,0,127,.55) 50%, rgba(224,0,127,0) 100%); }
