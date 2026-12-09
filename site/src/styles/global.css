@@ -1494,3 +1494,31 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .ws-compare li svg { flex: none; width: 18px; height: 18px; margin-top: .2rem; color: #ff7cc1; }
 .ws-price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem); border: 1px solid var(--line); border-top: 3px solid var(--navy-900); border-radius: 0 0 var(--radius) var(--radius); }
 .ws-price p { margin: .75rem 0 0; color: var(--text-2); max-width: 40em; }
+
+/* ── Privacy policy (official text) ── */
+.pp-note { font-size: .9rem; padding: .9rem 1.1rem; background: var(--bg-soft); border-radius: 8px; }
+.pp-toc { margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 8px; }
+.pp-toc ol { margin: 0; padding-left: 1.25rem; }
+.pp-toc li { margin: .3rem 0; }
+.pp-toc a { color: var(--steel); text-decoration: underline; text-underline-offset: 3px; }
+.pp-part { scroll-margin-top: calc(var(--header-h) + 1rem); padding-top: .5rem; }
+.pp-part h2 { padding-bottom: .6rem; border-bottom: 2px solid var(--navy-900); }
+.pp-part h3 { font-size: 1.05rem; margin: 2rem 0 .6rem; color: var(--text); }
+.pp-ol { padding-left: 1.4rem; margin: 0 0 1em; }
+.pp-ol li { margin: .5rem 0; color: var(--text-2); }
+.pp-table { width: 100%; border-collapse: collapse; margin: .5rem 0 1.25rem; font-size: .93rem; }
+.pp-table th, .pp-table td { border: 1px solid var(--line); padding: .7rem .9rem; text-align: left; vertical-align: top; }
+.pp-table thead th { background: var(--bg-soft); font-weight: 700; }
+.pp-table tbody th { font-weight: 600; width: 50%; }
+.article-p { color: var(--text-2); line-height: 1.9; margin: 0 0 1.25em; }
+/* Technology: @POP use cases */
+.pop-cost { justify-content: flex-start; margin-top: 1.5rem; }
+.pop-cases { display: grid; gap: 1rem; }
+@media (min-width: 900px) { .pop-cases { grid-template-columns: 1fr 1fr; } }
+.pop-case { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); }
+.pop-case h4 { font-size: 1.2rem; margin: .9rem 0 .5rem; }
+.pop-case > p { color: var(--text-2); margin: 0 0 1rem; }
+.pop-case ol { margin: 0; padding: 0; list-style: none; counter-reset: pc; border-top: 1px solid var(--line); }
+.pop-case li { counter-increment: pc; position: relative; padding: .8rem 0 .8rem 2.4rem; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: .94rem; line-height: 1.6; }
+.pop-case li::before { content: counter(pc, decimal-leading-zero); position: absolute; left: 0; top: .85rem; font-size: .78rem; font-weight: 700; color: var(--steel); }
+.pp-ol { list-style: decimal; } .pp-ol li::marker { color: var(--steel); font-weight: 700; }

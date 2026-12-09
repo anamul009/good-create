@@ -1,43 +1,149 @@
 ---
+// Privacy policy. Japanese text is the company's official policy, carried over verbatim
+// from the original gc-c.co.jp /privacy_policy/ and /personal_information/ pages.
+// The English version is a translation for reference; the Japanese text prevails.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { getLang } from '../i18n';
 
 const lang = getLang(Astro.url);
-// DRAFT: both versions to be reviewed by legal counsel against the current Japanese policy (APPI).
+
+type Block = { h?: string; h3?: string; p?: string[]; ol?: string[]; ul?: string[]; table?: [string, string][] };
+type Part = { id: string; title: string; blocks: Block[] };
+
+const purposes = {
+  ja: [['雇用において取得する個人情報', '従業者の雇用管理のため（退職者を含む）'], ['採用募集にて取得する個人情報', '採用選考管理のため'], ['当社業務サービスにおいて取得する個人情報', 'お客様への業務連絡のため']] as [string, string][],
+  en: [['Personal information obtained through employment', 'Employment management of staff (including former staff)'], ['Personal information obtained through recruitment', 'Management of recruitment and selection'], ['Personal information obtained through our services', 'Business communication with customers']] as [string, string][],
+};
+
 const T = {
-  en: {
-    title: 'Privacy policy',
-    desc: 'How Good Create handles personal information.',
-    lead: 'Collect as little as possible, keep it no longer than necessary — the same principle behind @POP applies to this website.',
-    sections: [
-      ['1. Information we collect', 'When you contact us, we collect the details you choose to provide: your name, organization, email address, phone number and message. We do not use advertising or tracking cookies, analytics scripts or third-party embeds on this website.'],
-      ['2. How we use it', ['To respond to your inquiry and provide information you request', 'To deliver and support contracted products and services', 'To comply with legal obligations']],
-      ['3. Sharing', 'We do not sell personal information. We share it with third parties only with your consent, where required by law, or with service providers bound by confidentiality obligations.'],
-      ['4. Security', 'We apply organizational and technical safeguards, including encrypted connections and access restriction, to prevent loss, misuse or unauthorized access.'],
-      ['5. Your rights', 'You may request disclosure, correction, suspension of use or deletion of your personal information by contacting us.'],
-    ] as [string, string | string[]][],
-    contactTitle: '6. Contact',
-    contact: ['Good Create Co., Ltd.', '346-3 Okadashimo, Ayauta-cho, Marugame, Kagawa 761-2402, Japan', 'Tel 0877-57-1111'],
-    // TODO(client): confirm the policy's official enactment date before launch
-    updated: 'Last updated: December 8, 2026',
-    signer: ['Good Create Co., Ltd.', 'Masahiro Yamamoto, Representative Director & President'],
-  },
   ja: {
     title: 'プライバシーポリシー',
-    desc: '株式会社グッドクリエイトにおける個人情報の取り扱いについて。',
-    lead: '必要以上に集めず、必要以上に持たない。@POP と同じ考え方を、このウェブサイトにも適用しています。',
-    sections: [
-      ['1. 取得する情報', 'お問い合わせの際に、お客様がご提供くださる情報（お名前、会社名・団体名、メールアドレス、電話番号、お問い合わせ内容）を取得します。当サイトでは、広告・追跡目的のCookie、アクセス解析スクリプト、第三者の埋め込みコンテンツを使用していません。'],
-      ['2. 利用目的', ['お問い合わせへの回答および、ご依頼いただいた情報の提供', 'ご契約いただいた製品・サービスの提供およびサポート', '法令上の義務の履行']],
-      ['3. 第三者提供', '当社は個人情報を販売しません。ご本人の同意がある場合、法令に基づく場合、または守秘義務を負う委託先に業務を委託する場合を除き、第三者に提供しません。'],
-      ['4. 安全管理', '暗号化通信やアクセス制限を含む組織的・技術的な安全管理措置を講じ、個人情報の漏えい、滅失、不正アクセスの防止に努めます。'],
-      ['5. 開示等のご請求', 'ご本人からの個人情報の開示、訂正、利用停止、削除のご請求には、下記窓口にて対応します。'],
-    ] as [string, string | string[]][],
-    contactTitle: '6. お問い合わせ窓口',
-    contact: ['株式会社グッドクリエイト', '〒761-2402 香川県丸亀市綾歌町岡田下346-3', 'TEL 0877-57-1111'],
-    updated: '最終更新日：2026年12月8日',
-    signer: ['株式会社グッドクリエイト', '代表取締役社長　山本 真大'],
+    desc: '株式会社グッドクリエイトの個人情報保護方針、個人情報の保護に関する法律に基づく公表事項、および個人情報の取り扱いについて。',
+    lead: '株式会社グッドクリエイトは、業務において取り扱う個人情報の重要性を十分に認識し、適切な保護に努めます。',
+    toc: '目次',
+    purposeHead: ['個人情報の類型', '利用目的'],
+    note: '',
+    parts: [
+      {
+        id: 'policy', title: '個人情報保護方針',
+        blocks: [
+          { p: ['株式会社グッドクリエイト（以下、当組織といいます。）は、ＤＢ並びにソフトウェアの開発販売およびオフィスオートメーション業務、マーケティング・リサーチ業務、広告代理店業務、ＡＩを用いたシステムの開発販売および情報処理・提供サービス業務、空調工事・電気設備工事施工業務、情報通信業務を展開しており、業務において取扱う個人情報については、その重要性を十分に認識し、当組織が取扱う個人情報を適切に保護するために、以下の個人情報保護方針を制定し、全従業者に周知徹底するとともに適切な保護に努めてまいります。'] },
+          { ol: [
+            '当組織は、適切な個人情報の取得、利用及び提供を行います。個人情報を取得する場合は、利用目的を明らかにするとともに、原則として事業活動に必要な範囲内で取得を行います。また、法令等に定める場合を除き、個人情報の利用目的を通知または公表し、目的外利用をしないよう措置を講じたうえ、利用目的の範囲内において使用します。当組織は、法令等に定める場合を除き、個人情報を第三者には提供致しません。',
+            '当組織は、個人情報の取扱いに関する法令、国が定める指針及びその他の規範を遵守致します。',
+            '当組織は、個人情報への不正アクセス、個人情報の紛失、破壊、改ざん及び漏えいのリスクを認識し予防並びに是正に努めます。',
+            '当組織は、個人情報の取扱いに関する苦情・相談に対し、下記の問い合わせ窓口を設置し、対応致します。',
+            '当組織は、個人情報の取扱いについて、継続的な見直しと改善に努めます。',
+          ] },
+          { p: ['制定日：2019年6月1日　最終改訂日：2026年2月1日', '株式会社グッドクリエイト　代表取締役　山本 真大'] },
+          { h3: '個人情報に関する問い合わせ窓口', p: ['〒761-2402 香川県丸亀市綾歌町岡田下346-3', '株式会社グッドクリエイト　個人情報保護管理者　西山 和広', 'TEL：0877-57-1111　FAX：0877-57-1185', 'メールでのお問い合わせ：info@gc-c.co.jp'] },
+        ],
+      },
+      {
+        id: 'disclosure', title: '「個人情報の保護に関する法律」に基づく公表事項',
+        blocks: [
+          { p: ['「個人情報の保護に関する法律」に基づき、以下の事項を公表致します。', '株式会社グッドクリエイト　代表取締役社長　山本 真大　／　個人情報保護管理者　西山 和広'] },
+          { h3: '1. 個人情報の利用目的の公表に関する事項', p: ['(1) 直接個人情報を取得する場合及び間接的に個人情報を取得する場合の利用目的。当社の保有する個人情報の利用目的を以下公表します。お客様から個人情報を取得する場合は、その都度、利用目的を明示させて頂きます。なお、それ以外で個人情報を取得した場合は、利用目的を通知し同意を得た上で利用させて頂きます。'], table: purposes.ja },
+          { p: ['(2) 委託された個人情報の利用目的：現在、委託による個人情報の取得はありません。', '(3) 合併、分社、事業承継による取得：現在、合併、分社、事業承継による個人情報の取得はありません。', '(4) 共同利用に関する事項：現在、共同利用による個人情報の取得はありません。'] },
+          { h3: '2. 保有個人データに関して本人の知り得る状態に置くべき事項', p: ['当社の「保有個人データ」の利用目的は、次のとおりです。'], table: purposes.ja },
+          { h3: '3. 開示対象個人情報の利用目的の公表に関する事項', p: ['法令に基づき、以下の事項を公表致します。'], table: purposes.ja },
+          { h3: '4. 開示等のお求め、苦情、問い合わせにおける窓口について', p: [
+            'A　お申込み手続き：当社が保有する個人情報または第三者提供記録の開示・訂正・削除・利用停止（以下「開示等」）のお求めに際しては、ご本人またはその代理人（身分証と委任状が必要）の方であることを確認した上で遅滞なく対応致します。',
+            '開示等、苦情、問い合わせ先：株式会社グッドクリエイト　個人情報保護管理者　西山 和広　TEL：0877-57-1111　〒761-2402 香川県丸亀市綾歌町岡田下346-3',
+            'B　「開示等のお求め」の手数料の徴収方法：郵送にて書類を送付させていただく場合には、本人同意書又は委任状を送付時に郵送代実費を返信用封筒に貼付し、送付先住所、氏名ご記入の上同封していただきますようお願いいたします。',
+          ] },
+          { h3: '5. 本人が個人情報を与えることの任意性及び当該情報を与えなかった場合に本人に生じる結果', p: ['個人情報の提供は任意と致しますが、当社が依頼する情報の提供がない場合、内容が正確でない場合は、お問合せに正確に答えられない等、対応に支障をきたす可能性がございますのでご了承下さい。'] },
+          { h3: '6. 保有個人データの安全管理のために講じた措置について', ul: [
+            '組織的安全管理措置：個人データの安全管理措置を講じるための組織体制の整備、安全管理措置を定める規程等の整備と規程等に従った運用、取扱状況を一覧できる手段の整備、評価・見直し及び改善に関して必要な措置を講じています。',
+            '人的安全管理措置：従業者との機密保持契約の締結および委託契約等における委託者と受託者間での機密保持契約の締結、また個人データの取扱いに関する留意事項について定期的な研修等を行っています。',
+            '物理的安全管理措置：個人データを取り扱う事務所の入退室管理、機器及び電子媒体等の盗難・漏洩等の防止、個人データの削除及び機器、電子媒体等の破棄に関して必要な措置を講じています。',
+            '技術的安全管理措置：個人データへのアクセスにおける識別と認証、アクセス制御、アクセス制限の管理・記録、外部からの不正アクセスの防止、情報システムの使用に伴う漏洩防止等に関して、必要な措置を講じています。',
+          ] },
+        ],
+      },
+      {
+        id: 'handling', title: '個人情報の取り扱いについて',
+        blocks: [
+          { p: ['株式会社グッドクリエイト（以下「当社」）が取得する個人情報については以下の管理体制・方針によって取り扱われます。個人情報とは、利用者個人に関する情報のことを指し、氏名、住所、電話番号、メールアドレス、勤務先、性別、生年月日その他の記述等によりユーザー個人を識別できるものを指します。また、その情報のみでは識別できない場合でも、他の情報と容易に照合することができ、結果的にユーザー個人を識別できるものも個人情報に含まれます。'] },
+          { h3: '個人情報の取得と利用目的及び利用範囲', p: ['お知らせ頂いた個人情報は、お問合せに対する弊社からの連絡のために使用いたします。上記以外の目的に利用する場合には、事前にお知らせをし、利用のご同意をいただけた場合のみ利用いたします。'] },
+          { h3: '個人情報の第三者への提供', p: ['当社は、あらかじめご本人の同意を得ることなく個人情報を第三者に提供することはありません。但し、次の場合は除きます。'], ol: [
+            '法令に基づく場合',
+            '人の生命、身体または、財産の保護のために必要がある場合であって、本人の同意を得ることが困難であるとき',
+            '公衆衛生の向上または、児童の健全な育成の推進のために特に必要がある場合であって、本人の同意を得ることが困難であるとき',
+            '国の機関若しくは地方公共団体または、その委託を受けた者が法令の定める事務を遂行することに対して協力する必要がある場合であって、本人の同意を得ることによって当該事務の遂行に支障を及ぼすおそれがあるとき',
+          ] },
+          { h3: '個人情報の取り扱いの委託', p: ['当社では、ご提供いただいた個人情報を取り扱い目的の範囲内で、個人情報の取り扱いの全部または必要となる一部を委託する場合があります。'] },
+          { h3: '開示対象個人情報', p: ['「開示対象個人情報」とは、当社が、開示、利用目的の通知、内容の訂正、追加または削除、利用の停止、消去および第三者への提供の停止を行うことのできる権限を有する個人情報をいいます。開示対象個人情報については、開示対象個人情報のご本人またはその代理人からの利用目的の通知、開示、訂正等（内容の訂正、追加または削除）、利用停止等（利用の停止、消去および第三者への提供の停止）の求めに遅滞なく対応いたします。', '開示等のお求め、苦情、お問い合わせ先：株式会社グッドクリエイト　個人情報保護管理者　西山 和広　〒761-2402 香川県丸亀市綾歌町岡田下346-3　TEL：0877-57-1111'] },
+          { h3: '個人情報ご提供の任意性について', p: ['個人情報の提供は任意（一部必須）と致しますが、当社が依頼する情報の提供がない場合、内容が正確でない場合は、お問合せの回答が得られない等の可能性がございますのでご了承下さい。'] },
+          { h3: 'Cookie等の取得', p: ['クッキー（Cookie）とは、ウェブサイトにアクセスした方のご利用端末に保存されるファイルのことであり、ウェブサーバが、ご利用端末のブラウザとの間で情報をやりとりするために用いられます。当社はCookie等の利用者個人が知覚できない方法によって、個人情報を取得することはございません。なお、当サイトでは広告・追跡目的のCookie、アクセス解析スクリプト、第三者の埋め込みコンテンツを使用していません。'] },
+        ],
+      },
+    ] as Part[],
+  },
+  en: {
+    title: 'Privacy policy',
+    desc: 'Good Create’s personal information protection policy, disclosures under the Act on the Protection of Personal Information, and how we handle personal information.',
+    lead: 'Good Create recognizes the importance of the personal information it handles and is committed to protecting it properly.',
+    toc: 'Contents',
+    purposeHead: ['Type of personal information', 'Purpose of use'],
+    note: 'This English version is a translation for reference. In case of any difference, the Japanese version prevails.',
+    parts: [
+      {
+        id: 'policy', title: 'Personal information protection policy',
+        blocks: [
+          { p: ['Good Create Co., Ltd. (the “Organization”) develops and sells databases and software and provides office automation, marketing research, advertising agency services, the development and sale of AI-based systems and information processing and provision services, air-conditioning and electrical installation work, and information and communication services. Recognizing the importance of the personal information handled in this work, the Organization has established the following policy, makes it known to all staff and strives to protect personal information properly.'] },
+          { ol: [
+            'The Organization obtains, uses and provides personal information appropriately. When obtaining personal information, it makes the purpose of use clear and, in principle, obtains only what is necessary for its business. Except as provided by law, it notifies or publishes the purpose of use, takes measures to prevent use for other purposes and uses the information only within that purpose. Except as provided by law, it does not provide personal information to third parties.',
+            'The Organization complies with laws, national guidelines and other norms on the handling of personal information.',
+            'The Organization recognizes the risks of unauthorized access to, and loss, destruction, alteration and leakage of, personal information, and works to prevent and correct them.',
+            'The Organization has set up the contact point below to respond to complaints and enquiries about the handling of personal information.',
+            'The Organization continually reviews and improves its handling of personal information.',
+          ] },
+          { p: ['Established: June 1, 2019　Last revised: February 1, 2026', 'Good Create Co., Ltd.　Masahiro Yamamoto, Representative Director'] },
+          { h3: 'Contact point for personal information', p: ['346-3 Okadashimo, Ayauta-cho, Marugame, Kagawa 761-2402, Japan', 'Good Create Co., Ltd., Personal Information Protection Manager: Kazuhiro Nishiyama', 'Tel 0877-57-1111　Fax 0877-57-1185', 'Email: info@gc-c.co.jp'] },
+        ],
+      },
+      {
+        id: 'disclosure', title: 'Disclosures under the Act on the Protection of Personal Information',
+        blocks: [
+          { p: ['Under the Act on the Protection of Personal Information, we disclose the following.', 'Good Create Co., Ltd.　Representative Director & President: Masahiro Yamamoto　/　Personal Information Protection Manager: Kazuhiro Nishiyama'] },
+          { h3: '1. Purposes of use', p: ['(1) Purposes of use for personal information obtained directly or indirectly. When we obtain personal information from customers, we state the purpose each time. Where personal information is obtained otherwise, we notify the purpose and obtain consent before use.'], table: purposes.en },
+          { p: ['(2) Personal information entrusted to us: we currently obtain no personal information by entrustment.', '(3) Acquisition through merger, demerger or business succession: none at present.', '(4) Joint use: none at present.'] },
+          { h3: '2. Matters to be made known regarding retained personal data', p: ['The purposes of use of our retained personal data are as follows.'], table: purposes.en },
+          { h3: '3. Purposes of use of personal information subject to disclosure', p: ['As required by law, we disclose the following.'], table: purposes.en },
+          { h3: '4. Requests for disclosure, complaints and enquiries', p: [
+            'A　Procedure: when you request disclosure, correction, deletion or suspension of use of personal information or third-party provision records we hold (“disclosure etc.”), we respond without delay after confirming that you are the person concerned or their representative (identification and a letter of authority are required).',
+            'Contact: Good Create Co., Ltd., Personal Information Protection Manager Kazuhiro Nishiyama, Tel 0877-57-1111, 346-3 Okadashimo, Ayauta-cho, Marugame, Kagawa 761-2402.',
+            'B　Fees: when documents are to be sent by post, please enclose a return envelope with the actual postage affixed and your address and name written on it, together with the consent form or letter of authority.',
+          ] },
+          { h3: '5. Voluntary provision of personal information', p: ['Providing personal information is voluntary. However, if requested information is not provided or is inaccurate, we may not be able to answer your enquiry correctly.'] },
+          { h3: '6. Security measures for retained personal data', ul: [
+            'Organizational: an organizational structure, internal rules and their operation, means of tracking handling status, and evaluation, review and improvement.',
+            'Personnel: confidentiality agreements with staff and between entrusting and entrusted parties, and regular training on handling personal data.',
+            'Physical: entry control for offices handling personal data, prevention of theft and leakage of equipment and media, and secure deletion and disposal.',
+            'Technical: identification and authentication, access control and its logging, prevention of unauthorized external access, and prevention of leakage through information systems.',
+          ] },
+        ],
+      },
+      {
+        id: 'handling', title: 'How we handle personal information',
+        blocks: [
+          { p: ['Personal information obtained by Good Create Co., Ltd. (“we”) is handled under the following management system and policy. Personal information means information about an individual user that can identify them, such as name, address, phone number, email address, employer, gender or date of birth. It also includes information that cannot identify a user on its own but can easily be combined with other information to do so.'] },
+          { h3: 'Purpose and scope of use', p: ['Personal information you provide is used to contact you in response to your enquiry. If we wish to use it for any other purpose, we will tell you in advance and use it only with your consent.'] },
+          { h3: 'Provision to third parties', p: ['We do not provide personal information to third parties without your prior consent, except in the following cases.'], ol: [
+            'Where required by law',
+            'Where necessary to protect a person’s life, body or property and it is difficult to obtain consent',
+            'Where especially necessary to improve public health or promote the healthy development of children and it is difficult to obtain consent',
+            'Where cooperation is needed with a national or local government body, or a party entrusted by one, carrying out duties prescribed by law, and obtaining consent may hinder those duties',
+          ] },
+          { h3: 'Entrustment', p: ['We may entrust all or part of the handling of personal information you provide, within the scope of its purpose of use.'] },
+          { h3: 'Personal information subject to disclosure', p: ['This means personal information for which we have the authority to disclose, notify the purpose of use, correct, add, delete, suspend use, erase or stop provision to third parties. We respond without delay to such requests from the person concerned or their representative.', 'Contact: Good Create Co., Ltd., Personal Information Protection Manager Kazuhiro Nishiyama, 346-3 Okadashimo, Ayauta-cho, Marugame, Kagawa 761-2402, Tel 0877-57-1111.'] },
+          { h3: 'Voluntary provision', p: ['Providing personal information is voluntary (some items are required). If requested information is not provided or is inaccurate, we may not be able to answer your enquiry.'] },
+          { h3: 'Cookies', p: ['A cookie is a file stored on your device that lets a web server exchange information with your browser. We do not obtain personal information through cookies or other methods you cannot perceive. This website uses no advertising or tracking cookies, analytics scripts or third-party embeds.'] },
+        ],
+      },
+    ] as Part[],
   },
 }[lang];
 ---
@@ -46,15 +152,29 @@ const T = {
   <section class="section">
     <div class="wrap">
       <div class="prose">
-        {T.sections.map(([h, body]) => (
-          <>
-            <h2>{h}</h2>
-            {Array.isArray(body) ? <ul>{body.map((li) => <li>{li}</li>)}</ul> : <p>{body}</p>}
-          </>
+        {T.note && <p class="pp-note">{T.note}</p>}
+        <nav class="pp-toc" aria-label={T.toc}>
+          <ol>{T.parts.map((pt) => <li><a href={`#${pt.id}`}>{pt.title}</a></li>)}</ol>
+        </nav>
+        {T.parts.map((pt) => (
+          <section id={pt.id} class="pp-part">
+            <h2>{pt.title}</h2>
+            {pt.blocks.map((b) => (
+              <>
+                {b.h3 && <h3>{b.h3}</h3>}
+                {b.p?.map((x) => <p>{x}</p>)}
+                {b.ol && <ol class="pp-ol">{b.ol.map((x) => <li>{x}</li>)}</ol>}
+                {b.ul && <ul>{b.ul.map((x) => <li>{x}</li>)}</ul>}
+                {b.table && (
+                  <table class="pp-table">
+                    <thead><tr><th scope="col">{T.purposeHead[0]}</th><th scope="col">{T.purposeHead[1]}</th></tr></thead>
+                    <tbody>{b.table.map(([a, c]) => <tr><th scope="row">{a}</th><td>{c}</td></tr>)}</tbody>
+                  </table>
+                )}
+              </>
+            ))}
+          </section>
         ))}
-        <h2>{T.contactTitle}</h2>
-        <p>{T.contact.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
-        <p class="prose-sign">{T.updated}<br />{T.signer[0]}<br />{T.signer[1]}</p>
       </div>
     </div>
   </section>

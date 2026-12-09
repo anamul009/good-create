@@ -456,7 +456,7 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
           <a class="btn btn--outline reveal news-all" href={L('/news/')}>{T.newsAll} <Icon name="arrow" /></a>
         </div>
         <ul class="news-list news-list--thumbs reveal">
-          {news.map((n) => (
+          {news.slice(0, 3).map((n) => (
             <li>
               <a href={L(`/news/${n.slug}/`)}>
                 <span class="news-thumb" aria-hidden="true">{newsThumbs[n.slug]

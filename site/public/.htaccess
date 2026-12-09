@@ -34,6 +34,17 @@ FileETag None
   RewriteRule ^2023/12/18/ /news/2023-12-18-capital-alliance/ [R=301,L]
   RewriteRule ^2025/04/25/ /news/2025-04-25-japan-resilience-award/ [R=301,L]
   RewriteRule ^2025/06/16/ /news/2025-06-16-halal-certification/ [R=301,L]
+  RewriteRule ^2023/01/31/ /news/2023-01-31-iyo-waravi/ [R=301,L]
+  RewriteRule ^2022/12/16/ /news/2022-12-16-higashikagawa-waravi/ [R=301,L]
+  RewriteRule ^2022/11/21/ /news/2022-11-21-digital-health-start/ [R=301,L]
+  RewriteRule ^2022/11/01/ /news/2022-11-01-digital-health-results/ [R=301,L]
+  RewriteRule ^2020/09/15/ /news/2020-09-15-shikoku-dx/ [R=301,L]
+  RewriteRule ^2020/08/03/[^/]*jem /news/2020-08-03-jem-alliance/ [R=301,NC,L]
+  RewriteRule ^2020/08/03/ /news/2020-08-03-east-alliance/ [R=301,L]
+  RewriteRule ^2020/07/28/ /news/2020-07-28-yeepa-alliance/ [R=301,L]
+  RewriteRule ^2020/07/11/ /news/2020-07-11-asia-100/ [R=301,L]
+  RewriteRule ^2020/07/10/ /news/2020-07-10-nikkei/ [R=301,L]
+  RewriteRule ^2020/07/08/ /news/2020-07-08-rears-alliance/ [R=301,L]
   # Older news posts -> news list
   RewriteRule ^20[0-9]{2}/[0-9]{2}/[0-9]{2}/ /news/ [R=301,L]
   # Old brochure PDFs -> self-hosted copies

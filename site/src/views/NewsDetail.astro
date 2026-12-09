@@ -23,6 +23,8 @@ const related = n.related.map((s) => solutions.find((x) => x.slug === s)!).filte
 const media: Record<string, { src: ImageMetadata; caption: { en: string; ja: string } }> = {
   '2025-06-16-halal-certification': { src: img.halalCeremony, caption: { en: 'Halal certification ceremony for SecurityTalk', ja: 'SecurityTalk ハラール認証の授与式' } },
   '2025-04-25-japan-resilience-award': { src: img.awardCeremony, caption: { en: '11th Japan Resilience Award 2025 ceremony', ja: '第11回ジャパン・レジリエンス・アワード 2025 授賞式' } },
+  '2022-12-16-higashikagawa-waravi': { src: img.waraviConsult, caption: { en: 'Waravi: consultations over the home TV (image)', ja: 'Waravi：テレビでの相談（イメージ）' } },
+  '2023-01-31-iyo-waravi': { src: img.waraviTv, caption: { en: 'Waravi on a TV with the remote control (image)', ja: 'テレビとリモコンで使う Waravi（イメージ）' } },
 };
 const m = media[slug];
 
@@ -64,6 +66,7 @@ const shares = [
           </figure>
         )}
         <p class="article-lead reveal">{n.body}</p>
+        {n.paras?.map((x) => <p class="article-p reveal">{x}</p>)}
 
         {related.length > 0 && (
           <section class="article-block reveal" aria-labelledby="rel-title">

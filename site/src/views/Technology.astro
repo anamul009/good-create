@@ -25,7 +25,7 @@ const T = {
     h1: 'Your information, kept where it belongs — with you.',
     lead: 'Personal Own Protocol is a patented approach to identity, data and communication. Keep data on the device. Share only what is needed, when it is needed.',
     chip: 'Patented in JP · US · CN · KR',
-    secs: ['The problem', 'How it works', 'A different model', 'The idea', 'Authentication', 'Patents', 'Applications'],
+    secs: ['The problem', 'How it works', 'A different model', 'The idea', 'Authentication', 'Patents', 'Features', 'Applications'],
     problemAlt: 'A man in a dark room lit by the glow of his smartphone',
     problemTitle: 'We hand more and more of ourselves to the cloud.',
     problemP1: 'Names, addresses, phone numbers, IDs, activity history. The more convenient digital life becomes, the more personal information collects on central servers — and the more there is to lose in a single breach.',
@@ -52,6 +52,21 @@ const T = {
     edgeEyebrow: 'Not either / or',
     edgeTitle: ['Cloud ', 'and', ' edge.'],
     edgeLead: '@POP doesn’t reject the cloud. The cloud delivers services and runs computation. The edge — your device — holds what belongs to you. The point is to stop assuming everything must be collected in the center.',
+    featTitle: 'Reaching each person, without collecting their data.',
+    featLead: '@POP is a push-pull service with no cloud database and no collection of personal information. It sends and receives information matched to each person, based on their own activity history.',
+    features: [
+      ['bell', 'The right information, at the right time', 'Each person receives information suited to them as timely push-pull notifications, combined with location such as beacons and geofences.'],
+      ['lock', 'Personal data bank', 'Personal data is stored, encrypted, only inside the app on the smartphone, so no cloud database is needed.'],
+      ['layers', 'Built into any app', 'An SDK lets @POP be added to a wide range of existing apps.'],
+      ['tv', 'Works with Waravi', 'Video-call functions can easily be added to home TVs and other digital devices.'],
+    ] as [string, string, string][],
+    costTitle: 'Lower delivery costs',
+    costText: 'Ordinary push notifications are usually charged by the number of messages sent. @POP is priced low, regardless of the number of notifications or users.',
+    casesTitle: 'Use cases',
+    cases: [
+      { type: 'Beacon', title: 'Entry-ticket app that shows crowding', lead: 'The ticket itself is an app that manages crowding and tells visitors how busy each area is.', steps: ['Events, museums and similar venues provide their entry ticket as an app, installed in advance or at the entrance.', 'When the QR code in the app is scanned at the entrance, the phone begins sending a beacon signal.', 'Beacon receivers around the venue identify visitors and show how crowded each area is.', 'Crowding information can be announced to people both inside and outside the venue.'] },
+      { type: 'Geofence', title: 'Automatic stamp-rally app', lead: 'Geofences set around shops stamp a visitor’s card automatically when they arrive, boosting local tourism.', steps: ['Partner with shops featured in guidebooks, such as local favourite restaurants, and turn the guide into an app.', 'Set a geofence around each featured shop.', 'When a visitor with the app enters a geofence, a stamp is added automatically and the feature article is shown.'] },
+    ],
     appsTitle: 'Built on @POP.',
     ctaTitle: 'See @POP in your environment.',
     ctaText: 'Our engineers can walk your security team through the architecture and deployment options.',
@@ -64,7 +79,7 @@ const T = {
     h1: '自分の情報は、自分の手元に。',
     lead: 'Personal Own Protocol は、本人確認・データ・通信のための特許技術です。情報は端末に置き、必要なときに、必要なものだけを共有します。',
     chip: '日本・米国・中国・韓国で特許取得',
-    secs: ['課題', 'しくみ', '新しいモデル', '発想', '認証のしくみ', '特許', '活用例'],
+    secs: ['課題', 'しくみ', '新しいモデル', '発想', '認証のしくみ', '特許', '機能・事例', '活用例'],
     problemAlt: '暗い部屋でスマートフォンの光に照らされる男性',
     problemTitle: '私たちは、たくさんの情報をデジタルに預けている。',
     problemP1: '氏名、住所、電話番号、ID、利用履歴。デジタルが便利になるほど、個人情報は中央のサーバーに集まり、一度の漏えいで失われるものも大きくなります。',
@@ -91,13 +106,28 @@ const T = {
     edgeEyebrow: 'Not either / or',
     edgeTitle: ['クラウド', 'と', 'エッジ。'],
     edgeLead: '@POP はクラウドを否定しません。クラウドはサービス提供や必要な処理を担い、エッジ（あなたの端末）は本人の情報を持つ。大切なのは「すべてを中央に集める」ことを前提にせず、情報の性質に応じて適切な場所で管理することです。',
+    featTitle: '個人情報を集めずに、ひとりひとりに届ける。',
+    featLead: '@POP は「クラウドデータベースレス」かつ「個人情報不取得」で、ユーザーの行動履歴から個人の特性に合わせた情報の送受信を行う「プッシュプルサービス」です。',
+    features: [
+      ['bell', '自分に最適な情報を取得', '自分に最適な情報を取得し、スマホに適時プッシュプル通知。ビーコン、ジオフェンス等の位置情報と組み合わせて情報を配信します。'],
+      ['lock', 'パーソナルデータバンク', '個人データをスマホのアプリ内のみに暗号化して保管するので、クラウドデータベースが不要です。'],
+      ['layers', '様々なアプリへの組込', 'SDKの提供によって、様々な既存アプリに実装できます。'],
+      ['tv', 'Waraviとの連動', 'テレビ電話の機能を、家庭用テレビやデジタルデバイスに容易に実装できます。'],
+    ] as [string, string, string][],
+    costTitle: '無駄なコストを削減',
+    costText: '通常のプッシュ通知配信は、配信数に応じた従量課金型が多いですが、@POP は配信通知数・ユーザー数に関係なく安価な設定となっております。',
+    casesTitle: '@POP を利用する事例',
+    cases: [
+      { type: 'ビーコン型の例', title: '混雑表示機能付き入場券アプリ', lead: '入場券そのものをアプリとして混雑管理を行い、ユーザーに混雑情報を通知します。', steps: ['催し物会場、美術館等の入場チケットそのものをアプリで提供し、事前、もしくは入場口前でインストールしてもらいます。', '入場口でアプリのQRコードを読み取るなどの受付処理と同時に、スマホからビーコン電波が発信される仕組みとします。', '会場の各地にビーコン受信端末を設置し、入場者を判別して各地の混雑具合を表示・案内します。', '会場内はもちろん、会場外の方にも施設の混雑情報をアナウンスできます。'] },
+      { type: 'ジオフェンス型の例', title: '自動スタンプラリーアプリ', lead: '様々な店舗にジオフェンスを設定し、来店時に自動的にスタンプが押されるスタンプラリーアプリとして、観光業を盛り上げます。', steps: ['観光本などで特集される「地元の美味しいお店」などと提携し、アプリ化します。', '紹介されている店舗に、ジオフェンスを設定します。', 'アプリをインストールしてその店舗に向かい、ジオフェンスに入ると、自動的にスタンプが押されたり、特集記事が紹介されたりします。'] },
+    ],
     appsTitle: '@POP から生まれた製品。',
     ctaTitle: '@POP を、貴社の環境で。',
     ctaText: '当社エンジニアが、アーキテクチャと導入方法について貴社のセキュリティ担当者さまにご説明します。',
   },
 }[lang];
 
-const ids = ['problem', 'how', 'model', 'idea', 'authentication', 'patents', 'applications'];
+const ids = ['problem', 'how', 'model', 'idea', 'authentication', 'patents', 'features', 'applications'];
 const secs = ids.map((id, i) => ({ id, label: T.secs[i] }));
 ---
 <Base title={T.title} description={T.desc}>
@@ -200,10 +230,37 @@ const secs = ids.map((id, i) => ({ id, label: T.secs[i] }));
     </div>
   </section>
 
-  <section id="applications" class="section section--soft">
+  <section id="features" class="section">
     <div class="wrap">
       <div class="head">
         <span class="eyebrow reveal"><b>07</b>{T.secs[6]}</span>
+        <h2 class="h2 reveal">{T.featTitle}</h2>
+        <p class="lead reveal">{T.featLead}</p>
+      </div>
+      <div class="ws-grid">
+        {T.features.map(([icon, h, p]) => (
+          <div class="ws-card reveal"><span class="ws-ico"><Icon name={icon} /></span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      <p class="dom-base reveal pop-cost"><span><strong>{T.costTitle}</strong>　{T.costText}</span></p>
+      <h3 class="ws-flow-title reveal">{T.casesTitle}</h3>
+      <div class="pop-cases">
+        {T.cases.map((c) => (
+          <article class="pop-case reveal">
+            <span class="dom-aud">{c.type}</span>
+            <h4>{c.title}</h4>
+            <p>{c.lead}</p>
+            <ol>{c.steps.map((st) => <li>{st}</li>)}</ol>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="applications" class="section section--soft">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal"><b>08</b>{T.secs[7]}</span>
         <h2 class="h2 reveal">{T.appsTitle}</h2>
       </div>
       <div class="grid grid--4">
