@@ -6,7 +6,7 @@ const paths = (): string[] => {
   const { solutions, news } = getContent('ja');
   return [
     '/', '/technology/', '/solutions/', ...solutions.map((s) => `/solutions/${s.slug}/`), '/solutions/atcreator/',
-    '/company/', '/news/', ...news.map((n) => `/news/${n.slug}/`), '/trust/', '/contact/', '/privacy/',
+    '/company/', '/news/', ...news.map((n) => `/news/${n.slug}/`), '/trust/', '/contact/', '/privacy/', '/sitemap/',
   ];
 };
 

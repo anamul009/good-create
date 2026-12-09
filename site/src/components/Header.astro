@@ -56,6 +56,7 @@ const L = (href: string) => localize(lang, href);
           </li>
         ))}
       </ul>
+      <a class="head-tel" href="tel:+81877571111" aria-label={lang === 'ja' ? '電話する 0877-57-1111（丸亀本店）' : 'Call 0877-57-1111 (Marugame head office)'}><Icon name="phone" /><span><b>0877-57-1111</b><small>{lang === 'ja' ? '丸亀本店' : 'Head office'}</small></span></a>
       <a class="lang-switch" href={switchHref} hreflang={other} lang={other} aria-label={T.switchAria}><Icon name="globe" /><span>{T.switchLabel}</span></a>
       <a class="btn btn--primary btn--sm" href={L('/contact/')}>{T.contact}</a>
     </nav>

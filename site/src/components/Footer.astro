@@ -69,6 +69,7 @@ const enHref = lang === 'en' ? null : pathFor(Astro.url, 'en');
       <nav aria-label={T.legal}>
         <a href={L('/privacy/')}>{T.privacy}</a>
         <a href={L('/trust/')}>{T.security}</a>
+        <a href={L('/sitemap/')}>{lang === 'ja' ? 'サイトマップ' : 'Sitemap'}</a>
         <a href="#main" class="to-top">{T.toTop} <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5 9 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
       </nav>
     </div>

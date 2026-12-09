@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getContent } from '../data/site';
+import { getLang, localize } from '../i18n';
+
+const lang = getLang(Astro.url);
+const { nav, news } = getContent(lang);
+const L = (href: string) => localize(lang, href);
+const T = {
+  ja: { title: 'サイトマップ', desc: 'グッドクリエイト公式サイトのページ一覧。', home: 'ホーム', info: 'インフォメーション', news: 'ニュース', newsAll: 'ニュース一覧', contact: 'お問い合わせ', privacy: 'プライバシーポリシー', trust: 'セキュリティへの取り組み', sitemap: 'サイトマップ' },
+  en: { title: 'Sitemap', desc: 'All pages on the Good Create website.', home: 'Home', info: 'Information', news: 'News', newsAll: 'All news', contact: 'Contact', privacy: 'Privacy policy', trust: 'Security & trust', sitemap: 'Sitemap' },
+}[lang];
+const groups = nav.filter((n) => n.children);
+---
+<Base title={T.title} description={T.desc}>
+  <PageHero crumbs={[{ label: T.title }]} eyebrow="Sitemap" title={T.title} />
+  <section class="section">
+    <div class="wrap">
+      <p class="smap-home"><a class="link" href={L('/')}>{T.home}</a></p>
+      <div class="smap">
+        {groups.map((g) => (
+          <div>
+            <h2><a href={L(g.href)}>{g.label}</a></h2>
+            <ul>{g.children!.map((c) => <li><a href={L(c.href)}>{c.label}</a></li>)}</ul>
+          </div>
+        ))}
+        <div>
+          <h2><a href={L('/news/')}>{T.news}</a></h2>
+          <ul>
+            <li><a href={L('/news/')}>{T.newsAll}</a></li>
+            {news.map((n) => <li><a href={L(`/news/${n.slug}/`)}>{n.title}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>{T.info}</h2>
+          <ul>
+            <li><a href={L('/contact/')}>{T.contact}</a></li>
+            <li><a href={L('/privacy/')}>{T.privacy}</a></li>
+            <li><a href={L('/trust/')}>{T.trust}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -16,7 +16,7 @@ const T = t(lang);
       <a href={localize(lang, '/')}>{T.home}</a>
       {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={localize(lang, c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
     </nav>
-    {eyebrow && <span class="eyebrow on-dark reveal">{eyebrow}</span>}
+    {eyebrow && <span class="eyebrow eyebrow--hero on-dark reveal">{eyebrow}</span>}
     <h1 class="h1 reveal">{title}</h1>
     {lead && <p class="lead reveal">{lead}</p>}
     <slot />
