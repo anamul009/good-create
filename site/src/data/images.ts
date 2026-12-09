@@ -1,5 +1,5 @@
 // Central image registry. Sources: Good Create PDFs and gc-c.co.jp hero video stills.
-// Unsplash (free licence): tokyo-dusk IocJwyqRv3M, shibuya-aerial ungmPptlHd8, phone-dark 1rJdewJPCWE, hands-phone-dark BjhUu6BpUZA.
+// Unsplash (free licence): tokyo-dusk IocJwyqRv3M, shibuya-aerial ungmPptlHd8, phone-dark 1rJdewJPCWE, hands-phone-dark BjhUu6BpUZA, seniors-call 3toEqCkUqEM.
 import awardCeremony from '../assets/img/award-ceremony.jpg';
 import couplePhones from '../assets/img/couple-phones.jpg';
 import crowdCity from '../assets/img/shibuya-aerial.jpg';
@@ -11,6 +11,7 @@ import phoneRender from '../assets/img/phone-render.jpg';
 import shieldPhone from '../assets/img/shield-phone-wide.jpg';
 import skyline from '../assets/img/tokyo-dusk.jpg';
 import handsPhoneDark from '../assets/img/hands-phone-dark.jpg';
+import seniorsCall from '../assets/img/seniors-call.jpg';
 import wallet from '../assets/img/wallet.jpg';
 import waraviConsult from '../assets/img/waravi-consult.jpg';
 import waraviFamily from '../assets/img/waravi-family.jpg';
@@ -31,7 +32,7 @@ import logoWaravi from '../assets/brand/waravi.png';
 
 export const img = {
   awardCeremony, couplePhones, crowdCity, deviceBlack, halalCeremony, halalCertificate,
-  handPhoneCity, phoneRender, shieldPhone, skyline, wallet, waraviConsult, waraviFamily,
+  seniorsCall, handPhoneCity, phoneRender, shieldPhone, skyline, wallet, waraviConsult, waraviFamily,
   waraviTv, waraviWave, waraviYoung, womanPhoneData, womanPhoneIcons, womanPhoneStreet,
 };
 
