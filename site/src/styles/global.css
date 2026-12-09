@@ -1386,12 +1386,6 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 
 /* ══ Palette B (2026-12-09): navy-tinted hero, light page, magenta only for actions ══ */
 :root { --steel: #2b4a80; --bg-soft: #f4f6f9; }
-/* Hero: after the logo intro the footage turns one navy tone, so the coloured map pins recede */
-.hero-media video { transition: filter 1.4s var(--ease); }
-.hero.is-tinted .hero-media video { filter: grayscale(1) brightness(1.3) contrast(1.05); }
-.hero-media::after { content: ''; position: absolute; inset: 0; background: #4f72b3; mix-blend-mode: multiply; opacity: 0; transition: opacity 1.4s var(--ease); pointer-events: none; }
-.hero.is-tinted .hero-media::after { opacity: 1; }
-.hero.is-tinted .hero-shade::before { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 /* Labels and small marks: calm steel navy instead of magenta */
 .eyebrow, .section--soft .eyebrow, .contact-side .eyebrow, .ed-cat, .ps-num, .card .num, .icard-meta .tag, .mega-kicker, .local-nav-title,
 .office .city, .pvm-key, .merits dt, .about2-figs dt, .article-related .article-rel-cat, .trust-steps span, .article-pager small, .patent-list b { color: var(--steel); }
