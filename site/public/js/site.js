@@ -245,12 +245,14 @@
       if (!hero || !hero.classList.contains('is-intro')) return;
       hero.classList.remove('is-intro');
       document.body.classList.remove('hero-intro');
+      hero.classList.add('is-tinted');
     };
     if (reduceMotion || saveData) {
       video.removeAttribute('autoplay');
       setPaused(true);
       // show a city frame instead of the white logo frame behind the headline
       var showStill = function () { try { video.currentTime = 6; } catch (e) {} };
+      if (hero) hero.classList.add('is-tinted');
       if (video.readyState >= 1) showStill(); else video.addEventListener('loadedmetadata', showStill, { once: true });
     } else if (hero) {
       hero.classList.add('is-intro');
