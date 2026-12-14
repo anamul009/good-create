@@ -303,6 +303,16 @@ a.chip:hover { background: #fff; color: var(--navy-900); }
 .mesh-pulse--2 { animation-delay: -1.6s; }
 @keyframes mesh-flow { to { stroke-dashoffset: -36; } }
 @media (prefers-reduced-motion: reduce) { .mesh-pulse { animation: none; } }
+/* PopMesh refined motion: light travelling peer → your device, slow orbit, breathing halos */
+.mesh-dot { stroke-dasharray: 0 400; stroke-dashoffset: 0; opacity: 0; animation: mesh-dot 4.2s cubic-bezier(.45,0,.25,1) infinite; }
+.mesh-dot--1 { animation-delay: .7s; } .mesh-dot--2 { animation-delay: 1.4s; } .mesh-dot--3 { animation-delay: 2.1s; } .mesh-dot--4 { animation-delay: 2.8s; } .mesh-dot--5 { animation-delay: 3.5s; }
+@keyframes mesh-dot { 0% { stroke-dashoffset: 0; opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 80%, 100% { stroke-dashoffset: -150; opacity: 0; } }
+.mesh-orbit { transform-box: view-box; transform-origin: 300px 300px; animation: mesh-orbit 60s linear infinite; }
+@keyframes mesh-orbit { to { transform: rotate(360deg); } }
+.mesh-halo { transform-box: fill-box; transform-origin: center; animation: mesh-halo 5s ease-in-out infinite; }
+.mesh-halo--1 { animation-delay: -1.7s; } .mesh-halo--2 { animation-delay: -3.3s; }
+@keyframes mesh-halo { 0%, 100% { opacity: .3; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .mesh-dot, .mesh-orbit, .mesh-halo { animation: none; } .mesh-dot { opacity: 0; } }
 
 /* ═════════════════════════ Cards ═════════════════════════ */
 .grid { display: grid; gap: clamp(1rem, .8rem + 1vw, 1.75rem); grid-template-columns: 1fr; }
