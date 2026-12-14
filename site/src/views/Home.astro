@@ -323,10 +323,9 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
         {T.pillars.map((p, i) => (
           <li class="pillar reveal">
             <span class="pillar-num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="pillar-ico"><Icon name={p.icon} /></span>
             <h3>{p.title}</h3>
             <p>{p.body}</p>
-            <span class="pillar-proof"><Icon name="check" />{p.proof}</span>
+            <span class="pillar-proof">{p.proof}</span>
           </li>
         ))}
       </ol>

@@ -1446,15 +1446,28 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .ed-cat { border-left-color: var(--line); }
 /* Why Good Create, now light */
 .why--light { background: var(--bg-soft); }
-.why--light .pillars { background: var(--line); border-color: var(--line); }
-.why--light .pillar { background: #fff; }
-.why--light .pillar:hover { background: #fbfcfe; }
-.why--light .pillar-num { color: var(--text-3); }
-.why--light .pillar-ico { background: rgba(43,74,128,.07); color: var(--steel); border-color: rgba(43,74,128,.14); }
-.why--light .pillar h3 { color: var(--text); }
-.why--light .pillar p { color: var(--text-2); }
-.why--light .pillar-proof { color: var(--text); border-top-color: var(--line); }
-.why--light .pillar-proof svg { color: var(--steel); }
+/* Why: open columns, big thin numerals, no boxes or icons */
+.why--light .pillars { background: none; border: 0; border-radius: 0; gap: 0; border-top: 1px solid var(--line); }
+.why--light .pillar { background: none; gap: .9rem; padding: 2.25rem 0 .5rem; border-bottom: 1px solid var(--line); }
+.why--light .pillar:hover { background: none; }
+@media (min-width: 720px) {
+  .why--light .pillar { padding: 2.25rem clamp(1.25rem, 2vw, 2rem) 1.5rem; border-bottom: 0; }
+  .why--light .pillar:nth-child(odd) { padding-left: 0; }
+  .why--light .pillar:nth-child(even) { border-left: 1px solid var(--line); }
+  .why--light .pillar:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+@media (min-width: 1100px) {
+  .why--light .pillar, .why--light .pillar:nth-child(-n+2) { border-bottom: 0; }
+  .why--light .pillar:nth-child(odd) { padding-left: clamp(1.25rem, 2vw, 2rem); }
+  .why--light .pillar:first-child { padding-left: 0; }
+  .why--light .pillar + .pillar { border-left: 1px solid var(--line); }
+}
+.why--light .pillar-num { position: static; font-size: clamp(2.6rem, 2rem + 1.6vw, 3.6rem); font-weight: 200; letter-spacing: .02em; line-height: 1; color: var(--navy-900); }
+.why--light .pillar-num::after { content: ""; display: block; width: 2rem; height: 2px; margin: 1.1rem 0 .4rem; background: var(--magenta); }
+.why--light .pillar h3 { color: var(--text); font-size: 1.2rem; font-weight: 600; letter-spacing: .06em; }
+.why--light .pillar p { color: var(--text-2); font-size: .92rem; line-height: 2; }
+.why--light .pillar-proof { display: block; border-top: 0; padding-top: .25rem; color: var(--steel); font-size: .8rem; font-weight: 600; letter-spacing: .06em; }
+.why--light .pillar-proof::before { content: "— "; color: var(--text-3); }
 /* Recognition, now light */
 .recog-light .recog-list li { border-color: var(--line); }
 .recog-light .recog-list .yr { color: var(--steel); }
@@ -1567,3 +1580,4 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .pop-case li { counter-increment: pc; position: relative; padding: .8rem 0 .8rem 2.4rem; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: .94rem; line-height: 1.6; }
 .pop-case li::before { content: counter(pc, decimal-leading-zero); position: absolute; left: 0; top: .85rem; font-size: .78rem; font-weight: 700; color: var(--steel); }
 .pp-ol { list-style: decimal; } .pp-ol li::marker { color: var(--steel); font-weight: 700; }
+:lang(ja) .why--light .pillar p { word-break: auto-phrase; text-wrap: pretty; }
