@@ -142,6 +142,7 @@ const G = {
     homeNote: 'Head office in Kagawa, office in Tokyo',
     partnersLabel: 'MOU & joint-venture partners',
     names: ['Poland', 'Uzbekistan', 'Pakistan', 'Saudi Arabia', 'UAE', 'Bangladesh', 'Indonesia'],
+    regions: [['Europe', ['Poland']], ['Central Asia', ['Uzbekistan']], ['Middle East', ['Saudi Arabia', 'UAE']], ['South Asia', ['Pakistan', 'Bangladesh']], ['Southeast Asia', ['Indonesia']]] as [string, string[]][],
     msgEyebrow: 'Message',
     quote: '“Value every connection between people. Everything we do is for our customers.”',
     excerpt: 'Our first mission is to deliver what our customers need — quickly. Built on the connections we have made and teamwork second to none, we promise to keep evolving for our customers.',
@@ -158,6 +159,7 @@ const G = {
     homeNote: '香川本社・東京本社',
     partnersLabel: 'MOU・合弁のパートナー国',
     names: ['ポーランド', 'ウズベキスタン', 'パキスタン', 'サウジアラビア', 'UAE', 'バングラデシュ', 'インドネシア'],
+    regions: [['ヨーロッパ', ['ポーランド']], ['中央アジア', ['ウズベキスタン']], ['中東', ['サウジアラビア', 'UAE']], ['南アジア', ['パキスタン', 'バングラデシュ']], ['東南アジア', ['インドネシア']]] as [string, string[]][],
     msgEyebrow: 'Message',
     quote: '人と人のつながりを大切に。すべてはお客様のために。',
     excerpt: 'お客様のニーズにあったものをいち早くご提供することが、我々の一番のミッションです。今までに出会った人と人とのつながりと、どこにも負けないチームワークを財産に、これからもお客様のために進化し続けることを約束します。',
@@ -396,17 +398,20 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
 
   <!-- ═══ 05 Global ═══ -->
   <section class="section gmap" aria-labelledby="global-title">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow reveal"><b>05</b>{G.globalEyebrow}</span>
-        <h2 id="global-title" class="h2 reveal">{G.globalTitle}</h2>
-        <p class="lead reveal">{G.globalLead}</p>
+    <div class="wrap gmap-grid">
+      <div class="gmap-side">
+        <div class="head">
+          <span class="eyebrow reveal"><b>05</b>{G.globalEyebrow}</span>
+          <h2 id="global-title" class="h2 reveal">{G.globalTitle}</h2>
+          <p class="lead reveal">{G.globalLead}</p>
+        </div>
+        <dl class="gmap-list reveal">
+          <div class="gmap-row gmap-row--home"><dt><span class="gmap-dot gmap-dot--home"></span>{G.homeLabel}</dt><dd>{G.homeNote}</dd></div>
+          {G.regions.map(([r, ns]) => <div class="gmap-row"><dt><span class="gmap-dot"></span>{r}</dt><dd>{ns.join('・')}</dd></div>)}
+        </dl>
+        <p class="gmap-cap reveal">{G.partnersLabel}</p>
       </div>
       <div class="gmap-media reveal"><GlobalMap label={G.mapAlt} home={home} partners={partners} /></div>
-      <div class="gmap-legend reveal">
-        <div><span class="gmap-dot gmap-dot--home"></span><div><strong>{G.homeLabel}</strong><small>{G.homeNote}</small></div></div>
-        <div><span class="gmap-dot"></span><div><strong>{G.partnersLabel}</strong><ul>{G.names.map((n) => <li>{n}</li>)}</ul></div></div>
-      </div>
     </div>
   </section>
 

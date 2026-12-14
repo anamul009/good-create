@@ -19,16 +19,16 @@ const arcs = partners.map((p) => {
 });
 ---
 <svg class="gmap-svg" viewBox={`0 0 ${W.w} ${W.h}`} role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
-  <path d={W.d} stroke="#1a3463" stroke-opacity=".22" stroke-width="7" stroke-linecap="round" fill="none" />
+  <path d={W.d} stroke="#2b4a80" stroke-opacity=".3" stroke-width="7" stroke-linecap="round" fill="none" />
 
-  <g fill="none" stroke="#e0007f" stroke-width="3" stroke-linecap="round">
+  <g fill="none" stroke="#2b4a80" stroke-width="3.2" stroke-linecap="round">
     {arcs.map((a, i) => <path class={`gm-arc gm-arc--${i}`} d={a.d} pathLength="1" />)}
   </g>
 
   {arcs.map((a, i) => (
     <g class={`gm-pin gm-pin--${i}`}>
-      <circle cx={a.x.toFixed(0)} cy={a.y.toFixed(0)} r="16" fill="#e0007f" fill-opacity=".14" />
-      <circle cx={a.x.toFixed(0)} cy={a.y.toFixed(0)} r="8" fill="#e0007f" stroke="#ffffff" stroke-width="3" />
+      <circle cx={a.x.toFixed(0)} cy={a.y.toFixed(0)} r="18" fill="#2b4a80" fill-opacity=".1" />
+      <circle cx={a.x.toFixed(0)} cy={a.y.toFixed(0)} r="10" fill="#0b1b3a" stroke="#ffffff" stroke-width="3.5" />
       <text x={(a.x + a.p.label.dx).toFixed(0)} y={(a.y + a.p.label.dy).toFixed(0)} text-anchor={a.p.label.anchor} class="gm-label">{a.p.name}</text>
     </g>
   ))}
