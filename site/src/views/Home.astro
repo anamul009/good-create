@@ -459,28 +459,26 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
   <!-- ═══ 08 News ═══ -->
   <section class="section section--soft" aria-labelledby="news-title">
     <div class="wrap">
-      <div class="news-grid">
+      <div class="nc-head">
         <div class="head">
           <span class="eyebrow reveal"><b>08</b>{T.news}</span>
           <h2 id="news-title" class="h2 reveal">{T.newsTitle}</h2>
-          <a class="btn btn--outline reveal news-all" href={L('/news/')}>{T.newsAll} <Icon name="arrow" /></a>
         </div>
-        <ul class="news-list news-list--thumbs reveal">
-          {news.slice(0, 3).map((n) => (
-            <li>
-              <a href={L(`/news/${n.slug}/`)}>
-                <span class="news-thumb" aria-hidden="true">{newsThumbs[n.slug]
-                  ? <Picture src={newsThumbs[n.slug]} alt="" formats={['avif', 'webp']} widths={[160, 320]} sizes="160px" />
-                  : <AllianceArt />}</span>
-                <time datetime={n.date}>{formatDate(n.date)}</time>
-                <span class="news-tag">{n.tag}</span>
-                <span class="news-title">{n.title}</span>
-                <Icon name="arrow" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <a class="btn btn--outline reveal" href={L('/news/')}>{T.newsAll} <Icon name="arrow" /></a>
       </div>
+      <ul class="news-cards">
+        {news.slice(0, 3).map((n) => (
+          <li class="reveal">
+            <a href={L(`/news/${n.slug}/`)}>
+              <span class="nc-thumb" aria-hidden="true">{newsThumbs[n.slug]
+                ? <Picture src={newsThumbs[n.slug]} alt="" formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 800px) 33vw, 100vw" />
+                : <AllianceArt />}</span>
+              <span class="nc-meta"><time datetime={n.date}>{formatDate(n.date)}</time><span class="nc-tag">{n.tag}</span></span>
+              <span class="nc-title">{n.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
