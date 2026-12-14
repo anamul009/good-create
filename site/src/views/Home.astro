@@ -331,7 +331,7 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
     </div>
   </section>
 
-  <!-- ═══ 03 Business — editorial rows ═══ -->
+  <!-- ═══ 03 Business — three domain columns ═══ -->
   <section class="section" aria-labelledby="biz-title">
     <div class="wrap">
       <div class="head-row">
@@ -345,10 +345,10 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
 
       <div class="doms">
         {D.domains.map((d, i) => (
-          <article class:list={['dom', `dom--${d.key}`, i % 2 === 1 && 'dom--flip']} aria-labelledby={`dom-${d.key}`}>
+          <article class:list={['dom', `dom--${d.key}`]} aria-labelledby={`dom-${d.key}`}>
             <div class:list={['dom-media', 'reveal', d.key === 'digital' && 'ed-media--phone']}>
-              {d.key === 'security' && <Picture src={solutionMedia.securitytalk.feature} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
-              {d.key === 'life' && <Picture src={img.seniorsCall} alt="" formats={['avif', 'webp']} widths={[600, 900, 1200]} sizes="(min-width: 960px) 50vw, 100vw" />}
+              {d.key === 'security' && <Picture src={solutionMedia.securitytalk.feature} alt="" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 960px) 33vw, 100vw" />}
+              {d.key === 'life' && <Picture src={img.seniorsCall} alt="" formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 960px) 33vw, 100vw" />}
               {d.key === 'digital' && <Picture src={creatorPhone} alt="" formats={['avif', 'webp']} widths={[240, 480]} sizes="240px" />}
             </div>
             <div class="dom-body reveal">
@@ -358,7 +358,7 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
               <ul class="dom-products">
                 {domainItems[d.key].map((p) => (
                   <li><a href={L(p.href)}>
-                    <span class="dp-name">{p.name}{p.status && p.status.length <= 10 && <em>{p.status}</em>}</span>
+                    <span class="dp-name">{p.name}</span>
                     <span class="dp-tag">{p.tagline}</span>
                     <Icon name="arrow" />
                   </a></li>

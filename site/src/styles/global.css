@@ -1435,38 +1435,33 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .smap li a { display: block; padding: .7rem 0; font-size: .95rem; color: var(--text-2); }
 
 /* ── Home Business: three business domains (事業領域) ── */
-.doms { margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); border-top: 2px solid var(--navy-900); }
-.dom { display: grid; grid-template-columns: 1fr; gap: clamp(1.75rem, 1.2rem + 2vw, 4rem); padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); border-bottom: 1px solid var(--line); align-items: center; }
-@media (min-width: 960px) {
-  .dom { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .dom--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .dom--flip .dom-media { order: 2; }
-}
-.dom-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-900); box-shadow: var(--shadow); }
+.doms { display: grid; grid-template-columns: 1fr; gap: clamp(3rem, 2.5rem + 2vw, 4rem) clamp(1.5rem, 1rem + 1.5vw, 3rem); margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+@media (min-width: 960px) { .doms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dom { display: flex; flex-direction: column; min-width: 0; }
+.dom-media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--navy-900); }
+@media (min-width: 960px) { .dom-media { aspect-ratio: 4 / 5; } }
 .dom-media:not(.ed-media--phone) picture, .dom-media:not(.ed-media--phone) img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dom-media.ed-media--phone picture { position: absolute; inset: 9% 0; display: flex; justify-content: center; }
 .dom-media.ed-media--phone img { width: auto; height: 100%; object-fit: contain; }
-.dom--security .dom-media img { object-position: center 78%; }
-.dom-media.ed-media--phone { aspect-ratio: 4 / 3; }
-.dom-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.dom-num { font-size: 2.6rem; font-weight: 300; line-height: 1; color: var(--navy-900); font-variant-numeric: tabular-nums; }
-.dom-aud { font-size: .78rem; font-weight: 700; letter-spacing: .1em; color: var(--steel); padding: .35rem .75rem; border: 1px solid rgba(43,74,128,.25); border-radius: 4px; }
-.dom h3 { font-size: clamp(1.5rem, 1.25rem + .9vw, 2.1rem); margin: 0 0 .9rem; letter-spacing: .02em; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
-.dom h3 small { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-3); }
-.dom-desc { color: var(--text-2); margin: 0 0 1.5rem; max-width: 36em; }
+.dom--security .dom-media img { object-position: center 70%; }
+.dom-body { padding-top: 1.75rem; display: flex; flex-direction: column; flex: 1; }
+.dom-meta { display: flex; align-items: center; gap: .9rem; margin-bottom: .9rem; }
+.dom-num { font-size: .8rem; font-weight: 600; letter-spacing: .2em; color: var(--steel); font-variant-numeric: tabular-nums; }
+.dom-aud { font-size: .75rem; font-weight: 500; letter-spacing: .12em; color: var(--text-3); }
+.dom-aud::before { content: "— "; color: var(--line); }
+.dom h3 { display: flex; flex-direction: column; gap: .3rem; font-size: clamp(1.3rem, 1.15rem + .4vw, 1.5rem); font-weight: 500; letter-spacing: .06em; margin: 0 0 .9rem; }
+.dom h3 small { order: -1; font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--steel); }
+.dom-desc { color: var(--text-2); font-size: .92rem; line-height: 2; margin: 0 0 1.75rem; }
+@media (min-width: 960px) { .dom-desc { min-height: 6em; } }
 .dom-products { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .dom-products li { border-bottom: 1px solid var(--line); }
-.dom-products a { display: grid; grid-template-columns: 1fr 18px; gap: .15rem 1rem; align-items: center; padding: 1rem .25rem; transition: background .25s var(--ease), padding .3s var(--ease); }
-@media (min-width: 640px) { .dom-products a { grid-template-columns: minmax(10rem, 15rem) 1fr 18px; } }
-.dom-products a:hover { background: var(--bg-soft); padding-left: .75rem; }
-.dp-name { font-weight: 700; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.dp-name em { font-style: normal; font-size: .66rem; font-weight: 700; letter-spacing: .06em; color: var(--steel); background: rgba(43,74,128,.08); padding: .15rem .45rem; border-radius: 3px; }
-.dp-tag { font-size: .9rem; color: var(--text-2); grid-column: 1; }
-@media (min-width: 640px) { .dp-tag { grid-column: auto; } }
-.dom-products svg { width: 16px; height: 16px; color: var(--steel); grid-row: 1 / span 2; grid-column: 2; transition: transform .3s var(--ease); }
-@media (min-width: 640px) { .dom-products svg { grid-row: auto; grid-column: auto; } }
+.dom-products a { display: grid; grid-template-columns: 1fr 18px; gap: .2rem 1rem; align-items: center; padding: .95rem .1rem; transition: background .25s var(--ease), padding .3s var(--ease); }
+.dom-products a:hover { background: var(--bg-soft); padding-left: .6rem; }
+.dp-name { font-weight: 600; color: var(--text); }
+.dp-tag { grid-column: 1; font-size: .82rem; color: var(--text-3); }
+.dom-products svg { grid-row: 1 / span 2; grid-column: 2; width: 16px; height: 16px; color: var(--steel); transition: transform .3s var(--ease); }
 .dom-products a:hover svg { transform: translateX(3px); }
-.dom-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 2rem 0 0; padding: 1.25rem 1.5rem; background: var(--bg-soft); border-left: 3px solid var(--magenta); border-radius: 0 8px 8px 0; color: var(--text-2); font-size: .95rem; }
+.dom-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: clamp(2.5rem, 2rem + 1.5vw, 3.5rem) 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--text-2); font-size: .95rem; }
 
 /* ── Web production & marketing page ── */
 .ws-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
