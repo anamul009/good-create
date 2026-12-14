@@ -1147,13 +1147,17 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 .rc-list p { margin: 0; color: var(--text-2); font-size: .9rem; line-height: 1.9; }
 
 /* ── Home: President's message strip ── */
-.msg-strip-grid { display: grid; gap: 1.5rem; }
-@media (min-width: 960px) { .msg-strip-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 3rem; } .msg-strip-grid > .eyebrow { align-self: start; padding-top: .9rem; } }
-.msg-quote { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.9rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; max-width: 24em; margin: 0 0 1.75rem; }
+/* Message: centered greeting, faint watermark word behind */
+.msg-strip { position: relative; overflow: hidden; background: linear-gradient(180deg, #ffffff, var(--bg-soft)); }
+.msg-strip::after { content: "Message" / ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: clamp(6rem, 4rem + 11vw, 17rem); font-weight: 200; letter-spacing: .04em; color: var(--steel); opacity: .05; white-space: nowrap; pointer-events: none; }
+.msg-strip-grid { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.msg-strip-grid > .eyebrow { margin-bottom: 1.75rem; }
+.msg-quote { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.9rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; max-width: 16em; margin: 0 auto 1.75rem; }
 :lang(ja) .msg-quote { font-size: clamp(1.45rem, 1rem + 1.8vw, 2.5rem); letter-spacing: .06em; line-height: 1.6; }
-.msg-excerpt { max-width: 44rem; color: var(--text-2); line-height: 1.9; margin: 0 0 2rem; }
-.msg-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; max-width: 44rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.msg-sign { display: flex; flex-direction: column; gap: .2rem; margin: 0; font-size: 1.2rem; font-weight: 600; letter-spacing: .04em; }
+.msg-excerpt { max-width: 40rem; color: var(--text-2); line-height: 2; margin: 0 auto 2rem; }
+.msg-foot { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+.msg-foot::before { content: ""; width: 1px; height: 2.5rem; background: var(--line); }
+.msg-sign { display: flex; flex-direction: column; align-items: center; gap: .3rem; margin: 0; font-size: 1.2rem; font-weight: 600; letter-spacing: .08em; }
 .msg-sign small { font-size: .8rem; font-weight: 500; color: var(--text-2); letter-spacing: .02em; }
 @media (max-width: 700px) { .gm-label { display: none; } }
 
@@ -1358,7 +1362,7 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .ed-rows:not(.ed-rows--page) .ed-row { padding-block: clamp(1.75rem, 1.4rem + 1.6vw, 3rem); }
 .ed-rows:not(.ed-rows--page) + .ed-pair { padding-top: clamp(1.75rem, 1.4rem + 1.6vw, 3rem); }
 /* Message: thin magenta quotation mark as an accent */
-.msg-quote::before { content: '\201C'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(5rem, 4rem + 4vw, 7.5rem); font-weight: 300; line-height: .95; height: .5em; color: var(--magenta); margin-bottom: .4rem; }
+.msg-quote::before { content: '\201C'; display: block; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(3.5rem, 3rem + 2vw, 4.75rem); font-weight: 300; line-height: .95; height: .45em; color: var(--magenta); margin: 0 auto .5rem; }
 
 /* ── Image motion: inset-mask reveal + slow hero settle ── */
 .img-rv:not(.is-open) { clip-path: inset(9% 9% 9% 9%); opacity: 0; }
