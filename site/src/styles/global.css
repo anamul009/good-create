@@ -1126,6 +1126,26 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 .gmap-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--navy-900); box-shadow: 0 0 0 3px rgba(43,74,128,.14); }
 .gmap-dot--home { background: var(--magenta); box-shadow: 0 0 0 3px rgba(224,0,127,.16); }
 
+/* Recognition: featured award + three achievements */
+.rc-feature { display: grid; gap: clamp(1.75rem, 1.2rem + 2vw, 3rem); align-items: center; margin-top: clamp(2.25rem, 2rem + 1.5vw, 3.25rem); }
+@media (min-width: 960px) { .rc-feature { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 4vw, 4.5rem); } }
+.rc-photo { margin: 0; }
+.rc-photo .media { border-radius: 0; aspect-ratio: 1400 / 889; }
+.rc-photo .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rc-award { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 2.5vw, 2.5rem); }
+@media (max-width: 959px) { .rc-award { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; } }
+.rc-year { display: block; font-size: clamp(3rem, 2.4rem + 2vw, 4.5rem); font-weight: 200; line-height: 1; letter-spacing: .02em; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.rc-year::after { content: ""; display: block; width: 2.5rem; height: 2px; margin: 1.25rem 0 1.4rem; background: var(--magenta); }
+.rc-award h3 { font-size: clamp(1.35rem, 1.2rem + .6vw, 1.75rem); font-weight: 600; letter-spacing: .06em; margin: 0 0 1rem; }
+.rc-award p { margin: 0; color: var(--text-2); line-height: 2; font-size: .95rem; }
+.rc-list { list-style: none; padding: 0; margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0; display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3rem); }
+@media (min-width: 800px) { .rc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rc-list li { border-top: 1px solid var(--line); padding-top: 1.4rem; position: relative; }
+.rc-list li::before { content: ""; position: absolute; top: -1px; left: 0; width: 2.5rem; height: 2px; background: var(--steel); }
+.rc-tag { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .18em; color: var(--steel); margin-bottom: .7rem; }
+.rc-list h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: .04em; margin: 0 0 .6rem; }
+.rc-list p { margin: 0; color: var(--text-2); font-size: .9rem; line-height: 1.9; }
+
 /* ── Home: President's message strip ── */
 .msg-strip-grid { display: grid; gap: 1.5rem; }
 @media (min-width: 960px) { .msg-strip-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 3rem; } .msg-strip-grid > .eyebrow { align-self: start; padding-top: .9rem; } }

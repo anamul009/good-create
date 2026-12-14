@@ -418,21 +418,26 @@ const domainItems: Record<string, { name: string; tagline: string; href: string;
   <!-- ═══ 06 Recognition ═══ -->
   <section class="section section--soft recog-light" aria-labelledby="rec-title">
     <div class="wrap">
-      <div class="recog-grid recog-grid--v2">
-        <div class="reveal">
+      <div class="head">
+        <span class="eyebrow reveal"><b>06</b>{T.recEyebrow}</span>
+        <h2 id="rec-title" class="h2 reveal">{T.recTitle}</h2>
+      </div>
+      <div class="rc-feature">
+        <figure class="rc-photo reveal">
           <div class="media media--top">
-            <Picture src={img.awardCeremony} alt={T.recImgAlt} formats={['avif', 'webp']} widths={[480, 800, 1000]} sizes="(min-width: 960px) 50vw, 100vw" />
+            <Picture src={img.awardCeremony} alt={T.recImgAlt} formats={['avif', 'webp']} widths={[600, 900, 1300]} sizes="(min-width: 960px) 58vw, 100vw" />
           </div>
-          <p class="media-caption">{T.recCaption}</p>
-        </div>
-        <div>
-          <span class="eyebrow reveal"><b>06</b>{T.recEyebrow}</span>
-          <h2 id="rec-title" class="h2 reveal recog-title">{T.recTitle}</h2>
-          <ul class="recog-list reveal">
-            {recognition.map((r) => <li><span class="yr">{r.year}</span><h3>{r.title}</h3><p>{r.body}</p></li>)}
-          </ul>
+          <figcaption class="media-caption">{T.recCaption}</figcaption>
+        </figure>
+        <div class="rc-award reveal">
+          <span class="rc-year">{recognition[0].year}</span>
+          <h3>{recognition[0].title}</h3>
+          <p>{recognition[0].body}</p>
         </div>
       </div>
+      <ul class="rc-list">
+        {recognition.slice(1).map((r) => <li class="reveal"><span class="rc-tag">{r.year}</span><h3>{r.title}</h3><p>{r.body}</p></li>)}
+      </ul>
     </div>
   </section>
 
