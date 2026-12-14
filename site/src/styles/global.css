@@ -1596,3 +1596,20 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 :lang(en) .hero .h-hero { letter-spacing: -0.01em; }
 .hero .eyebrow { color: rgba(255,255,255,.9); font-size: .82rem; letter-spacing: .2em; }
 .hero .lead { max-width: 32em; line-height: 2; }
+
+/* Company page refined: philosophy with thin numerals, open office columns (matches homepage) */
+.pvm-key { flex-direction: column; align-items: flex-start; gap: .9rem; font-size: .78rem; font-weight: 600; letter-spacing: .2em; }
+.pvm-num { font-size: clamp(2.4rem, 2rem + 1.2vw, 3.2rem); font-weight: 200; letter-spacing: .02em; line-height: 1; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+.pvm-num::after { content: ""; display: block; width: 2rem; height: 2px; margin-top: 1rem; background: var(--magenta); }
+.pvm-row { padding: 2.6rem 0; }
+.pvm-row p { font-weight: 400; }
+#offices .grid--3 { gap: 0; }
+.office, .section--soft .office { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 2rem 0 0; }
+@media (min-width: 900px) {
+  .office, .section--soft .office { padding: 2rem 2rem 0; border-left: 1px solid var(--line); }
+  .office:first-child { padding-left: 0; border-left: 0; }
+}
+.office .city { font-size: .72rem; font-weight: 600; letter-spacing: .2em; }
+.office h3 { font-weight: 500; }
+.office .tel { border-top: 0; padding-top: .5rem; font-weight: 500; }
+@media (max-width: 899.98px) { .office, .section--soft .office { padding-bottom: 2rem; } }

@@ -99,9 +99,9 @@ const telHref = (tel: string) => `tel:+81${tel.replace(/^0/, '').replace(/-/g, '
         <h2 class="h2 reveal">{T.pvmTitle}</h2>
       </div>
       <div class="pvm">
-        <div class="pvm-row reveal"><span class="pvm-key"><Icon name="users" />{T.pvm[0]}</span><p>{company.philosophy}</p></div>
-        <div class="pvm-row reveal"><span class="pvm-key"><Icon name="eye" />{T.pvm[1]}</span><p>{company.vision}</p></div>
-        <div class="pvm-row reveal"><span class="pvm-key"><Icon name="bolt" />{T.pvm[2]}</span><p>{company.mission}</p></div>
+        <div class="pvm-row reveal"><span class="pvm-key"><b class="pvm-num">01</b>{T.pvm[0]}</span><p>{company.philosophy}</p></div>
+        <div class="pvm-row reveal"><span class="pvm-key"><b class="pvm-num">02</b>{T.pvm[1]}</span><p>{company.vision}</p></div>
+        <div class="pvm-row reveal"><span class="pvm-key"><b class="pvm-num">03</b>{T.pvm[2]}</span><p>{company.mission}</p></div>
       </div>
     </div>
   </section>
@@ -159,7 +159,7 @@ const telHref = (tel: string) => `tel:+81${tel.replace(/^0/, '').replace(/-/g, '
       <div class="grid grid--3">
         {company.offices.map((o) => (
           <div class="office reveal">
-            <span class="city"><Icon name="pin" />{o.city}</span>
+            <span class="city">{o.city}</span>
             <h3>{o.label}</h3>
             <address>{o.lines.map((l) => (<>{l}<br /></>))}</address>
             {(o.tel || o.fax) && (
