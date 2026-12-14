@@ -1613,3 +1613,48 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .office h3 { font-weight: 500; }
 .office .tel { border-top: 0; padding-top: .5rem; font-weight: 500; }
 @media (max-width: 899.98px) { .office, .section--soft .office { padding-bottom: 2rem; } }
+
+/* ---- .flat: inner-page version of the homepage style (no icon boxes, no cards, square photos, thin numerals) ---- */
+.flat .media, .flat .split .media { border-radius: 0; box-shadow: none; }
+.pstory .ps-svg { border-radius: 0; box-shadow: none; }
+/* compare: two open columns */
+.flat .compare { gap: 0; }
+.flat .compare > div, .flat .compare .is-good { background: none; color: inherit; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 2rem 0 0; }
+.flat .compare .is-good { border-top: 2px solid var(--navy-900); }
+@media (min-width: 860px) { .flat .compare > div + div { padding-left: 2.5rem; margin-left: 2.5rem; border-left: 1px solid var(--line); } }
+@media (max-width: 859.98px) { .flat .compare > div + div { margin-top: 2.5rem; } }
+.flat .compare h3 { font-weight: 500; }
+.flat .compare .label { font-weight: 600; letter-spacing: .2em; }
+.flat .compare .is-good .label { color: var(--steel); }
+.flat .compare li, .flat .compare .is-good li { border-color: var(--line); color: var(--text-2); }
+.flat .compare .is-good li { color: var(--text); }
+.flat .compare li svg, .flat .ticks svg { display: none; }
+.flat .compare li::before, .flat .ticks li::before { content: "—"; flex: none; color: var(--text-3); }
+.flat .compare .is-good li::before, .flat .ticks li::before { color: var(--magenta); }
+/* steps: thin numerals, open columns */
+.flat .step, .section--soft.flat .step { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1.6rem 0 0; }
+.flat .step::before { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--navy-900); font-size: clamp(2.2rem, 1.9rem + 1vw, 2.9rem); font-weight: 200; letter-spacing: .02em; line-height: 1; margin-bottom: 0; }
+.flat .step::after { content: ""; position: absolute; left: 0; top: calc(1.6rem + clamp(2.2rem, 1.9rem + 1vw, 2.9rem) + .9rem); width: 2rem; height: 2px; background: var(--magenta); }
+.flat .step h3 { margin-top: 2.2rem; font-weight: 500; }
+@media (min-width: 800px) { .flat .steps { gap: 0 2.5rem; } }
+/* cards / ws-cards / cases: no box, no icon, top rule */
+.flat .card, .section--soft.flat .card, .flat .ws-card, .flat .pop-case { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 1.4rem 0 0; }
+.flat .card .ico, .flat .ws-ico { display: none; }
+.flat .card h3, .flat .ws-card h3, .flat .pop-case h4 { font-weight: 500; margin-top: 0; }
+.flat .grid--4.tech-facts, .flat .ws-grid { gap: 1.5rem 2.5rem; }
+.flat .pop-cases { gap: 2.5rem; margin-top: 1rem; }
+.flat .pop-case { border-top: 2px solid var(--navy-900); }
+.flat .ws-flow-title { border-left: 0; padding-left: 0; font-weight: 500; }
+/* patent list: plain rows */
+.flat .patent-list { background: none; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 0; }
+.flat .patent-list b { background: none; padding: 0; color: var(--steel); font-weight: 600; letter-spacing: .2em; }
+.flat .patent-list span { font-weight: 500; }
+/* image cards: square photo, text below, no frame */
+.flat .icard { background: none; border: 0; border-radius: 0; overflow: visible; }
+.flat .icard:hover { box-shadow: none; }
+.flat .icard .media { border-radius: 0; }
+.flat .icard-body { padding: 1.2rem 0 0; }
+.flat .icard-body h3 { font-weight: 500; }
+.flat .icard-meta .tag { color: var(--steel); font-weight: 600; letter-spacing: .2em; }
+.flat .icard:hover h3 a { color: var(--steel); }
+.flat .tech-facts { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
