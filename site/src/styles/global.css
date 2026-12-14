@@ -1581,3 +1581,13 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .pop-case li::before { content: counter(pc, decimal-leading-zero); position: absolute; left: 0; top: .85rem; font-size: .78rem; font-weight: 700; color: var(--steel); }
 .pp-ol { list-style: decimal; } .pp-ol li::marker { color: var(--steel); font-weight: 700; }
 :lang(ja) .why--light .pillar p { word-break: auto-phrase; text-wrap: pretty; }
+/* About refined: square photo, figures flat under it (no floating card) */
+.about2-photo .media { border-radius: 0; }
+.about2-figs, .about2-figs:is(*) { margin: 0; background: none; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
+.about2-figs dd:not(.fig-note) { font-weight: 200; }
+.about2-figs > div:nth-child(odd) { padding-left: 0; }
+@media (min-width: 900px) {
+  .about2-figs > div { padding: 2.25rem 2rem 2rem; }
+  .about2-figs > div:first-child { padding-left: 0; }
+  .about2-figs > div:nth-child(3) { padding-left: 2rem; }
+}
