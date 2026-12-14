@@ -1147,9 +1147,8 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
 .rc-list p { margin: 0; color: var(--text-2); font-size: .9rem; line-height: 1.9; }
 
 /* ── Home: President's message strip ── */
-/* Message: centered greeting, faint watermark word behind */
+/* Message: centered greeting */
 .msg-strip { position: relative; overflow: hidden; background: linear-gradient(180deg, #ffffff, var(--bg-soft)); }
-.msg-strip::after { content: "Message" / ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: clamp(6rem, 4rem + 11vw, 17rem); font-weight: 200; letter-spacing: .04em; color: var(--steel); opacity: .05; white-space: nowrap; pointer-events: none; }
 .msg-strip-grid { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .msg-strip-grid > .eyebrow { margin-bottom: 1.75rem; }
 .msg-quote { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.9rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; max-width: 16em; margin: 0 auto 1.75rem; }
