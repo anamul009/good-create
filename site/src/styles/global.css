@@ -1719,3 +1719,20 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 /* .flat extras (solution detail pages) */
 .flat .gallery .media, .flat .next { border-radius: 0; }
 .flat .tags li { font-weight: 500; }
+/* Inner page hero label: white like the homepage hero */
+.page-hero .eyebrow.eyebrow--hero, .page-hero .eyebrow.eyebrow--hero .eb-en { color: rgba(255,255,255,.9); }
+/* .flat timeline (Company history, light) */
+.flat .timeline::before { background: var(--line); }
+.flat .timeline li::before { background: var(--bg-soft); border-color: var(--magenta); }
+.flat .tl-year { font-weight: 200; letter-spacing: .02em; color: var(--navy-900); font-size: 1.6rem; }
+.flat .tl-year small { color: var(--text-3); font-weight: 500; }
+.flat .timeline h3 { font-weight: 500; color: var(--text); }
+.flat .timeline p { color: var(--text-2); }
+/* 404: plain link rows, thin numeral */
+.nf-code { font-weight: 200; -webkit-text-stroke: 0; color: rgba(255,255,255,.07); letter-spacing: 0; }
+.nf-links { gap: 0 2rem; background: none; border: 0; border-top: 1px solid var(--line-dark); border-radius: 0; overflow: visible; }
+.nf-links a { background: none; padding: 1.1rem 0; border-bottom: 1px solid var(--line-dark); }
+.nf-links a:hover { background: none; }
+.nf-links a:hover strong { color: #ff8cc6; }
+.nf-links svg { display: none; }
+.nf .eyebrow, .nf .eyebrow .eb-en { color: rgba(255,255,255,.9); }
