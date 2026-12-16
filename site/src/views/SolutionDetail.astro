@@ -102,7 +102,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
   </PageHero>
   <LocalNav items={secs} title={s.name} />
 
-  <section id="overview" class="section">
+  <section id="overview" class="section flat">
     <div class="wrap">
       <div class="split split--center">
         <div class="reveal">
@@ -124,7 +124,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
     </div>
   </section>
 
-  <section id="features" class="section section--soft">
+  <section id="features" class="section section--soft flat">
     <div class="wrap">
       <div class="head">
         <span class="eyebrow reveal"><b>{num('features')}</b>{T.keyFeatures}</span>
@@ -143,7 +143,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
   </section>
 
   {s.steps && (
-    <section id="how" class="section section--dark">
+    <section id="how" class="section flat">
       <div class="wrap">
         <div class="head">
           <span class="eyebrow reveal"><b>{num('how')}</b>{howLabel}</span>
@@ -157,7 +157,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
   )}
 
   {m.gallery && (
-    <section id="gallery" class="section">
+    <section id="gallery" class:list={['section', 'flat', s.steps && 'section--soft']}>
       <div class="wrap">
         <div class="head">
           <span class="eyebrow reveal"><b>{num('gallery')}</b>{galleryLabel}</span>
@@ -173,7 +173,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
   )}
 
   {(s.facts || s.useCases || s.note) && (
-    <section id="details" class:list={['section', m.gallery ? 'section--soft' : '']}>
+    <section id="details" class:list={['section', 'flat', (2 + (s.steps ? 1 : 0) + (m.gallery ? 1 : 0)) % 2 === 1 && 'section--soft']}>
       <div class="wrap">
         <div class:list={['split', compactDetails && 'details--compact']}>
           <div>
@@ -190,7 +190,7 @@ const num = (id: string) => String(secs.findIndex((x) => x.id === id) + 1).padSt
     </section>
   )}
 
-  <section class="section next-wrap">
+  <section class="section next-wrap flat">
     <div class="wrap">
       <article class="next reveal">
         {nm.art
