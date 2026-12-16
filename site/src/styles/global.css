@@ -1701,3 +1701,18 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .flat .ws-compare li::before { content: "—"; flex: none; color: var(--text-3); }
 .flat .ws-compare .is-good li::before { color: var(--magenta); }
 .flat .ws-price { border: 0; border-top: 2px solid var(--navy-900); border-bottom: 1px solid var(--line); border-radius: 0; padding: 2rem 0; }
+/* .flat extras (Trust) */
+.flat .trust-rec { gap: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+.flat .trust-rec li { background: none; border-top: 1px solid var(--line); padding: 1.6rem 0 2rem; }
+@media (min-width: 800px) { .flat .trust-rec { column-gap: 3rem; } }
+.flat .trust-rec .yr { font-size: clamp(1.8rem, 1.5rem + 1vw, 2.4rem); font-weight: 200; letter-spacing: .02em; line-height: 1; color: var(--navy-900); }
+.flat .trust-rec .yr::after { content: ""; display: block; width: 2rem; height: 2px; margin: .9rem 0 .2rem; background: var(--magenta); }
+.flat .trust-rec h3 { color: var(--text); font-weight: 500; }
+.flat .trust-rec p { color: var(--text-2); }
+.flat .trust-checks svg { display: none; }
+.flat .trust-checks li::before { content: "—"; flex: none; color: var(--magenta); }
+.flat .trust-steps { gap: 0 2.5rem; }
+.flat .trust-steps li { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1.6rem 0 1rem; }
+.flat .trust-steps span { font-size: clamp(2.2rem, 1.9rem + 1vw, 2.9rem); font-weight: 200; letter-spacing: .02em; line-height: 1; color: var(--navy-900); }
+.flat .trust-steps span::after { content: ""; display: block; width: 2rem; height: 2px; margin-top: 1rem; background: var(--magenta); }
+.flat .trust-steps h3 { font-weight: 500; }
