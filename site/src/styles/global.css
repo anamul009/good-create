@@ -1658,3 +1658,13 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .flat .icard-meta .tag { color: var(--steel); font-weight: 600; letter-spacing: .2em; }
 .flat .icard:hover h3 a { color: var(--steel); }
 .flat .tech-facts { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+/* .flat editorial rows (Solutions list) */
+.flat .ed-media { border-radius: 0; box-shadow: none; }
+.flat .ed-badge { border-radius: 0; box-shadow: none; font-weight: 600; letter-spacing: .12em; }
+.flat .ed-num { color: var(--navy-900); -webkit-text-stroke: 0; font-weight: 200; letter-spacing: .02em; font-size: clamp(2.4rem, 2rem + 1.2vw, 3.2rem); }
+.flat .ed-cat { color: var(--steel); font-weight: 600; letter-spacing: .2em; }
+.flat .ed-title { font-weight: 500; }
+.flat .ed-title a:hover { color: var(--steel); }
+.flat .ed-points svg { display: none; }
+.flat .ed-points li { font-weight: 500; }
+.flat .ed-points li::before { content: "—"; flex: none; color: var(--magenta); }
