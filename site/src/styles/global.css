@@ -1668,3 +1668,17 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .flat .ed-points svg { display: none; }
 .flat .ed-points li { font-weight: 500; }
 .flat .ed-points li::before { content: "—"; flex: none; color: var(--magenta); }
+/* .flat extras (@CREATOR) */
+.flat .build-note { color: var(--text-2); }
+.flat .build-note svg, .flat .ops-ch svg { display: none; }
+.flat .build-note::before { content: "—"; flex: none; color: var(--magenta); }
+.flat .stats { gap: 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.flat .stat { background: none; padding: 1.6rem 1.5rem 1.6rem 0; }
+@media (min-width: 900px) { .flat .stat + .stat { padding-left: 1.5rem; border-left: 1px solid var(--line); } }
+.flat .stat strong { font-weight: 200; letter-spacing: .01em; color: var(--navy-900); }
+.flat .stat strong::after { content: ""; display: block; width: 2rem; height: 2px; margin-top: 1rem; background: var(--magenta); }
+.flat .card .num { font-size: clamp(2.2rem, 1.9rem + 1vw, 2.9rem); font-weight: 200; letter-spacing: .02em; line-height: 1; color: var(--navy-900); }
+.flat .card .num::after { content: ""; display: block; width: 2rem; height: 2px; margin: 1rem 0 .4rem; background: var(--magenta); }
+.flat .ops { background: none; color: inherit; border-radius: 0; border-top: 2px solid var(--navy-900); border-bottom: 1px solid var(--line); padding: 2rem 0; }
+.flat .ops h3 { color: var(--text); font-weight: 500; }
+.flat .ops p { color: var(--text-2); }
