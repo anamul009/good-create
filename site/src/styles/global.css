@@ -1736,3 +1736,6 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .nf-links a:hover strong { color: #ff8cc6; }
 .nf-links svg { display: none; }
 .nf .eyebrow, .nf .eyebrow .eb-en { color: rgba(255,255,255,.9); }
+/* scroll story: no fading (contrast); active step marked with a magenta rule */
+.ps-steps.is-live .ps-step { opacity: 1; padding-left: 1.4rem; border-left: 2px solid var(--line); transition: border-color .5s var(--ease); }
+.ps-steps.is-live .ps-step.is-active { border-left-color: var(--magenta); }
