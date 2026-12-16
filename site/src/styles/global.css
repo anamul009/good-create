@@ -1747,3 +1747,12 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 :lang(ja) .page-hero .h1 { word-break: auto-phrase; text-wrap: pretty; }
 @media (max-width: 479.98px) { :lang(ja) .page-hero .h1 { font-size: 1.5rem; } }
 .h1-part { display: inline-block; max-width: 100%; }
+
+/* ── Japanese refined gothic: lighter, larger, airier headings; one-language labels ── */
+:lang(ja) { --fs-h2: clamp(1.75rem, 1.3rem + 1.7vw, 2.6rem); }
+:lang(ja) main :is(h1, h2, .h1, .h2, .about2-title, .ed-title) { font-weight: 400; letter-spacing: .08em; line-height: 1.6; }
+:lang(ja) main :is(h3, h4), :lang(ja) .why--light .pillar h3 { font-weight: 500; letter-spacing: .06em; }
+:lang(ja) .hero .h-hero { font-weight: 400; letter-spacing: .14em; }
+:lang(ja) .eyebrow .eb-en { display: none; }
+:lang(ja) main :is(p, dd) { letter-spacing: .06em; }
+:lang(ja) .msg-quote { font-weight: 400; letter-spacing: .08em; }
