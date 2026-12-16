@@ -1739,3 +1739,11 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 /* scroll story: no fading (contrast); active step marked with a magenta rule */
 .ps-steps.is-live .ps-step { opacity: 1; padding-left: 1.4rem; border-left: 2px solid var(--line); transition: border-color .5s var(--ease); }
 .ps-steps.is-live .ps-step.is-active { border-left-color: var(--magenta); }
+/* Phone: text spans the full photo width, so darken the whole photo evenly */
+@media (max-width: 759.98px) {
+  .page-hero:has(.cover) .page-hero-shade { background: linear-gradient(180deg, rgba(6,13,28,.74) 0%, rgba(6,13,28,.64) 45%, rgba(6,13,28,.9) 100%); }
+  .nf-code { display: none; }
+}
+:lang(ja) .page-hero .h1 { word-break: auto-phrase; text-wrap: pretty; }
+@media (max-width: 479.98px) { :lang(ja) .page-hero .h1 { font-size: 1.5rem; } }
+.h1-part { display: inline-block; max-width: 100%; }

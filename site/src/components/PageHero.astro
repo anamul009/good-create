@@ -6,6 +6,8 @@ const { crumbs = [], title, lead, eyebrow, image } = Astro.props;
 const hasArt = Astro.slots.has('art');
 const lang = getLang(Astro.url);
 const T = t(lang);
+// JA headlines: prefer line breaks right after 「、」 (each clause stays together when it fits)
+const parts = lang === 'ja' ? title.split(/(?<=、)/) : [title];
 ---
 <section class:list={['page-hero', !image && !hasArt && 'page-hero--plain', hasArt && 'page-hero--art']}>
   {hasArt && <div class="page-hero-art"><slot name="art" /></div>}
@@ -17,7 +19,7 @@ const T = t(lang);
       {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={localize(lang, c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
     </nav>
     {eyebrow && <span class="eyebrow eyebrow--hero on-dark reveal">{eyebrow}</span>}
-    <h1 class="h1 reveal">{title}</h1>
+    <h1 class="h1 reveal">{parts.length > 1 ? parts.map((x) => <span class="h1-part">{x}</span>) : title}</h1>
     {lead && <p class="lead reveal">{lead}</p>}
     <slot />
   </div>
