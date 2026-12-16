@@ -1682,3 +1682,22 @@ html:lang(en) { --font: 'Manrope Variable', 'Noto Sans JP Variable', 'Hiragino S
 .flat .ops { background: none; color: inherit; border-radius: 0; border-top: 2px solid var(--navy-900); border-bottom: 1px solid var(--line); padding: 2rem 0; }
 .flat .ops h3 { color: var(--text); font-weight: 500; }
 .flat .ops p { color: var(--text-2); }
+/* .flat extras (Web services) */
+.flat .ws-flow { gap: 0; }
+.flat .ws-flow li { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1rem 1rem 0 0; }
+.flat .ws-flow b { font-size: 1.6rem; font-weight: 200; letter-spacing: .02em; color: var(--navy-900); line-height: 1; }
+.flat .ws-flow span { font-weight: 500; }
+.flat .ws-compare { gap: 0; }
+.flat .ws-compare > div, .flat .ws-compare .is-good { background: none; color: inherit; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 2rem 0 0; }
+.flat .ws-compare .is-good { border-top: 2px solid var(--navy-900); }
+@media (min-width: 860px) { .flat .ws-compare > div + div { padding-left: 2.5rem; margin-left: 2.5rem; border-left: 1px solid var(--line); } }
+@media (max-width: 859.98px) { .flat .ws-compare > div + div { margin-top: 2.5rem; } }
+.flat .ws-label { font-weight: 600; letter-spacing: .2em; }
+.flat .ws-compare .is-good .ws-label { color: var(--steel); }
+.flat .ws-compare h3 { font-weight: 500; }
+.flat .ws-compare li, .flat .ws-compare .is-good li { border-color: var(--line); color: var(--text-2); }
+.flat .ws-compare .is-good li { color: var(--text); }
+.flat .ws-compare li svg { display: none; }
+.flat .ws-compare li::before { content: "—"; flex: none; color: var(--text-3); }
+.flat .ws-compare .is-good li::before { color: var(--magenta); }
+.flat .ws-price { border: 0; border-top: 2px solid var(--navy-900); border-bottom: 1px solid var(--line); border-radius: 0; padding: 2rem 0; }
